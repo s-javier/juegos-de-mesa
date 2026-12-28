@@ -12,6 +12,10 @@ Con Node.js 24 y npm, ejecuta `npm ci` y después `npm run dev`. Para generar la
 
 `npm test` comprueba la lección, el orden de los turnos, las cartas visibles, los saldos, las apuestas y los resultados. La compilación también comprueba los tipos y ejecuta las pruebas.
 
+## Publicación en GitHub Pages
+
+En **Settings → Pages → Build and deployment → Source**, selecciona **GitHub Actions** una sola vez. Con cada envío a `prod`, [el flujo de publicación](.github/workflows/deploy.yml) instala las dependencias con `npm ci` y ejecuta `npm run build`. Si todo pasa, publica únicamente el contenido de `dist/` en [GitHub Pages](https://s-javier.github.io/juegos-de-mesa/).
+
 ## Reglas y recursos
 
 - [PokerStars, Texas Hold’em](https://www.pokerstars.es/poker/texas-holdem), secciones sobre ciegas, rondas, apuestas sin límite y confrontación.
