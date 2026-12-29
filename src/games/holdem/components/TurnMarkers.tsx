@@ -21,13 +21,23 @@ export function dealerPosition(table: Table, small: boolean) {
   return `translate(${x}px, ${y}px)`
 }
 
-export function TurnMarkers({ table, small }: { table: Table; small: boolean }) {
+export function TurnMarkers({
+  table,
+  small,
+  gathering,
+  moving,
+}: {
+  table: Table
+  small: boolean
+  gathering?: boolean
+  moving: number[]
+}) {
   const coords = small
     ? [
         [135, 95],
         [-135, -117],
-        [101, -178],
-        [135, -117],
+        [36, -103],
+        [120, -43],
       ]
     : [
         [156, 112],
@@ -35,7 +45,6 @@ export function TurnMarkers({ table, small }: { table: Table; small: boolean }) 
         [105, -124],
         [225, -68],
       ]
-  if (table.won.length) return null
   return (
     <>
       {table.paid.map((amount, i) => {
@@ -45,16 +54,17 @@ export function TurnMarkers({ table, small }: { table: Table; small: boolean }) 
           <g
             key={i}
             transform={`translate(${x} ${y})`}
+            className={gathering ? 'gather-bet' : undefined}
             role="img"
             aria-label={`${players[i]} · ${amount} en esta ronda`}
           >
             <g
-              className="bet"
+              className={moving.includes(i) ? 'bet moving-bet' : 'bet'}
               key={amount}
               style={
                 {
-                  '--from-x': [-105, -71, -75, 71][i] + 'px',
-                  '--from-y': [86, 85, -39, 85][i] + 'px',
+                  '--from-x': [-105, -71, small ? -36 : -75, 71][i] + 'px',
+                  '--from-y': [86, 85, -39, small ? 60 : 85][i] + 'px',
                 } as React.CSSProperties
               }
             >

@@ -4,12 +4,12 @@ import { storageKey } from '../../playback/progress'
 import { Table } from './components/Table'
 import { Logo } from './components/Pieces'
 import { Hands, Rules } from './components/Guide'
-import { lesson, replay, type Step } from './lessons/replay'
+import { lesson, replay } from './lessons/replay'
 import { FirstRaise } from './components/FirstRaise'
-import { flows as turnFlows, turnTable, type TurnStep } from './lessons/turns'
+import { flows as turnFlows } from './lessons/turns'
+import { isTurn, sequence, tableFor, type PokerCue, type PokerStep } from './lessons/sequence'
 
 const flows = [...lesson.flows, ...turnFlows]
-const turns = new Set(turnFlows.flatMap((f) => f.steps.map((s) => s.id)))
 
 function legacy() {
   const data = localStorage.getItem(storageKey(lesson, 1))
@@ -43,7 +43,8 @@ function legacy() {
 
 export default function Tutorial({ home }: { home: string }) {
   return (
-    <Walkthrough<Step | TurnStep>
+    <Walkthrough<PokerStep, PokerCue>
+      sequence={sequence}
       name="Póker"
       logo={<Logo />}
       home={home}
@@ -56,17 +57,15 @@ export default function Tutorial({ home }: { home: string }) {
         { title: 'Reglas de casa', icon: <House />, content: <Rules /> },
       ]}
     >
-      {(step, advance) => {
-        const turn = turns.has(step.id)
-        return (
-          <Table
-            item={step}
-            table={turn ? turnTable(step) : replay(step.id)}
-            turns={turn}
-            action={step.next ? advance : undefined}
-          />
-        )
-      }}
+      {(step, advance, cue) => (
+        <Table
+          item={step}
+          cue={cue}
+          table={cue?.table ?? tableFor(step)}
+          turns={isTurn(step)}
+          action={cue || step.next ? advance : undefined}
+        />
+      )}
     </Walkthrough>
   )
 }

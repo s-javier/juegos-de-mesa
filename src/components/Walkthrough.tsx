@@ -1,9 +1,12 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, Check, ChevronDown, ListVideo, RotateCcw } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, ChevronDown, ListVideo, Pause, Play, RotateCcw } from 'lucide-react'
+import { useSequence } from '../playback/useSequence'
+import type { Cue } from '../playback/timeline'
+import { Timeline } from './Timeline'
 import { Modal } from './Modal'
 import { resume, storageKey, type Flow, type Frame, type Lesson } from '../playback/progress'
 
-type Props<T extends Frame> = {
+type Props<T extends Frame, C extends Cue> = {
   home: string
   name: string
   logo: ReactNode
@@ -11,10 +14,11 @@ type Props<T extends Frame> = {
   flows: Flow<T>[]
   legacy: () => string | undefined
   guides: { title: string; icon: ReactNode; content: ReactNode }[]
-  children: (step: T, advance: () => void) => ReactNode
+  sequence?: (from: T | undefined, to: T) => C[]
+  children: (step: T, advance: () => void, cue?: C) => ReactNode
 }
 
-export function Walkthrough<T extends Frame>({
+export function Walkthrough<T extends Frame, C extends Cue = Cue>({
   home,
   name,
   logo,
@@ -22,8 +26,9 @@ export function Walkthrough<T extends Frame>({
   flows,
   legacy,
   guides,
+  sequence,
   children,
-}: Props<T>) {
+}: Props<T, C>) {
   const [saved] = useState(() => resume(lesson, flows, location.hash, legacy))
   const [position, setPosition] = useState(saved.position)
   const [warning, setWarning] = useState(saved.warning)
@@ -32,8 +37,13 @@ export function Walkthrough<T extends Frame>({
   const index = flow.steps.findIndex((s) => s.id === position.steps[flow.id])
   const step = flow.steps[index]
   const last = index === flow.steps.length - 1
+  const playback = useSequence<C>(() => sequence?.(flow.steps[index - 1], step) ?? [], !!modal, index === 0)
+  const cue = playback.current
+  const pauseLabel = playback.paused ? 'Reanudar' : 'Pausar'
 
-  function go(target: T, group = flow) {
+  function go(target: T, group = flow, play = false) {
+    const previous = group.steps[group.steps.indexOf(target) - 1]
+    playback.load(sequence?.(previous, target) ?? [], play)
     setModal(undefined)
     const next = { flow: group.id, steps: { ...position.steps, [group.id]: target.id } }
     setPosition(next)
@@ -46,8 +56,12 @@ export function Walkthrough<T extends Frame>({
     }
   }
   function advance() {
-    if (last) setModal('Recorridos')
-    else go(flow.steps[index + 1])
+    if (cue) playback.finish()
+    else if (last) setModal('Recorridos')
+    else {
+      const next = flow.steps[index + 1]
+      go(next, flow, true)
+    }
   }
   function back() {
     if (index) go(flow.steps[index - 1])
@@ -67,7 +81,7 @@ export function Walkthrough<T extends Frame>({
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
       e.preventDefault()
       if (e.key === 'ArrowLeft') back()
-      else if (!last) advance()
+      else if (cue || !last) advance()
     }
     window.addEventListener('keydown', navigate)
     return () => window.removeEventListener('keydown', navigate)
@@ -138,8 +152,8 @@ export function Walkthrough<T extends Frame>({
             Paso {index + 1} de {flow.steps.length}
           </b>
         </div>
-        <div className="stage" key={flow.id}>
-          {children(step, advance)}
+        <div className="stage" key={flow.id} ref={playback.stage} data-timed={!!cue}>
+          {children(step, advance, cue)}
         </div>
         <section className="console" aria-label="Controles del recorrido">
           <button
@@ -156,16 +170,21 @@ export function Walkthrough<T extends Frame>({
             <span className="sr-only">
               {flow.title}, paso {index + 1} de {flow.steps.length}.{' '}
             </span>
-            <h2>{step.title}</h2>
-            <p>{step.body}</p>
+            <h2>{cue?.title ?? step.title}</h2>
+            <p>{cue?.body ?? step.body}</p>
           </div>
           <button
             className="primary"
-            onClick={advance}
-            title={last ? 'Ver recorridos' : 'Paso siguiente (→)'}
-            aria-keyshortcuts={last ? undefined : 'ArrowRight'}
+            onClick={cue ? playback.toggle : advance}
+            title={cue ? pauseLabel : last ? 'Ver recorridos' : 'Paso siguiente (→)'}
+            aria-keyshortcuts={cue || last ? undefined : 'ArrowRight'}
           >
-            {last ? (
+            {cue ? (
+              <>
+                {playback.paused ? <Play size={19} /> : <Pause size={19} />}
+                {pauseLabel}
+              </>
+            ) : last ? (
               <>
                 Recorridos
                 <ListVideo />
@@ -177,6 +196,7 @@ export function Walkthrough<T extends Frame>({
               </>
             )}
           </button>
+          {playback.track.duration > 0 && <Timeline playback={playback} />}
         </section>
         {warning && <small role="status">{warning}</small>}
       </main>

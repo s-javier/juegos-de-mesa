@@ -1,4 +1,5 @@
 import type { Frame } from '../../../playback/progress.ts'
+import { applyMoves, type Move } from './replay.ts'
 import content from './turns.json' with { type: 'json' }
 import hand from './home.json' with { type: 'json' }
 import {
@@ -15,6 +16,20 @@ import {
 
 export const { flows } = content
 export type TurnStep = Frame & { after?: string; rotation?: number }
+
+// Secuencias compartidas por la reconstrucción de ejercicios y su reproducción.
+export const turnMoves = {
+  opcion: ['call', 'call', 'call'],
+  'abrir-flop': ['check', 'deal'],
+  pasan: ['check', 'check', 'check', 'check'],
+  turn: ['deal'],
+  vuelve: ['check', { bet: 4 }, 'call', 'call'],
+  'abrir-river': ['fold', 'deal'],
+  completar: ['call', 'call'],
+  completo: ['call'],
+  'dos-despues': ['call', 'check', 'deal'],
+  'sin-apuestas': ['deal', 'deal'],
+} satisfies Record<string, Move[]>
 
 function closeRound(t: Table) {
   while (t.pending.length) t = play(t, cost(t) ? 'call' : 'check')
@@ -40,21 +55,20 @@ export function exercise(id: string, rotation = 0): { before: Table; after: Tabl
     case 'primero':
       return show(four)
     case 'opcion': {
-      const before = play(play(play(four, 'call'), 'call'), 'call')
+      const before = applyMoves(four, turnMoves.opcion)
       return { before, after: play(before, 'check') }
     }
     case 'abrir-flop':
-      return show(flop(four))
+      return show(applyMoves(exercise('opcion').before, turnMoves['abrir-flop']))
     case 'pasan': {
-      const before = closeRound(flop(four))
-      return { before, after: deal(before, [hand.board[3]]) }
+      const before = applyMoves(flop(four), turnMoves.pasan)
+      return { before, after: applyMoves(before, turnMoves.turn) }
     }
     case 'vuelve':
     case 'abrir-river': {
-      const turn = deal(closeRound(flop(four)), [hand.board[3]])
-      const before = play(play(play(play(turn, 'check'), 'bet', 4), 'call'), 'call')
-      const after = play(before, 'fold')
-      return id === 'vuelve' ? { before, after } : show(deal(after, [hand.board[4]]))
+      const before = applyMoves(exercise('pasan').after, turnMoves.vuelve)
+      if (id === 'abrir-river') return show(applyMoves(before, turnMoves['abrir-river']))
+      return { before, after: play(before, 'fold') }
     }
     case 'sin-fichas':
       four.balances[2] = 1
@@ -69,8 +83,8 @@ export function exercise(id: string, rotation = 0): { before: Table; after: Tabl
     case 'completar': {
       const yours = play(play(flop(four), 'bet', 4), 'call')
       if (id === 'subir') return raise(yours, 10)
-      const before = play(play(play(yours, 'raise', 10), 'call'), 'call')
-      return { before, after: play(before, 'call') }
+      const before = applyMoves(play(yours, 'raise', 10), turnMoves.completar)
+      return { before, after: applyMoves(before, turnMoves.completo) }
     }
     case 'minima':
       return raise(play(four, 'raise', 6))
@@ -83,15 +97,15 @@ export function exercise(id: string, rotation = 0): { before: Table; after: Tabl
     case 'dos-antes':
       return { before: pair, after: closeRound(pair) }
     case 'dos-despues':
-      return show(flop(pair))
+      return show(applyMoves(pair, turnMoves['dos-despues']))
     case 'dos-cambio':
       return show(start(pair.pockets, positions(pair.pockets, pair.dealer).nextDealer))
     case 'dos-all-in': {
       const t = flop(pair)
       t.balances[2] = 8
       const before = play(play(t, 'bet', 8), 'call')
-      const turn = deal(before, [hand.board[3]])
-      return { before, after: collect({ ...deal(turn, [hand.board[4]]), shown: true }) }
+      const river = applyMoves(before, turnMoves['sin-apuestas'])
+      return { before, after: collect({ ...river, shown: true }) }
     }
     default:
       throw Error('Turno desconocido: ' + id)

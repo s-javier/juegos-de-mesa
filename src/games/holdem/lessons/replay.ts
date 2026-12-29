@@ -13,9 +13,10 @@ import {
 
 export { lesson }
 export type HandFlow = (typeof lesson.flows)[number]
+export type Move = string | { bet: number }
 export type Step = Frame & {
   seat?: number
-  moves?: (string | { bet: number })[]
+  moves?: Move[]
   show?: boolean
   collect?: boolean
   potIndex?: number
@@ -71,16 +72,27 @@ function opening(flow: HandFlow): Table {
   return start(lesson.pockets)
 }
 
-function apply(table: Table, item: Step) {
+export function applyMoves(
+  table: Table,
+  moves: Move[],
+  record?: (move: Move, before: Table, after: Table) => void,
+) {
   let t = table
-  for (const move of item.moves ?? []) {
+  for (const move of moves) {
+    const before = t
     if (typeof move === 'object') t = play(t, 'bet', move.bet)
     else if (move === 'deal') {
       const from = t.board.length
       t = deal(t, lesson.board.slice(from, from ? from + 1 : 3))
     } else if (move === 'call' || move === 'fold' || move === 'check') t = play(t, move)
-    else throw Error('Acción desconocida en ' + item.id)
+    else throw Error('Acción desconocida: ' + move)
+    record?.(move, before, t)
   }
+  return t
+}
+
+function apply(table: Table, item: Step) {
+  let t = applyMoves(table, item.moves ?? [])
   if (item.split) t = splitRiver(t)
   if (item.show) t = { ...t, shown: true }
   if (item.collect) t = item.potIndex === undefined ? collect(t) : awardPot(t, item.potIndex)
