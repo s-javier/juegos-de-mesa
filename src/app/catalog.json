@@ -1,1 +1,18 @@
-[{ "id": "holdem", "title": "Texas Hold’em", "module": "../games/holdem/Tutorial.tsx" }]
+[
+  {
+    "id": "dudo",
+    "title": "Dudo",
+    "module": "../games/dudo/Tutorial.tsx",
+    "description": "Aprende a jugar Dudo con cachos y dados. Practica los cantos, cuenta los ases y decide cuándo dudar o calzar.",
+    "players": "2–6",
+    "minutes": 5
+  },
+  {
+    "id": "holdem",
+    "title": "Póker",
+    "module": "../games/holdem/Tutorial.tsx",
+    "description": "Aprende Texas Hold’em con una mano guiada. Practica las apuestas y descubre quién gana al mostrar las cartas.",
+    "players": "2–10",
+    "minutes": 10
+  }
+]

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 490">
+  <defs>
+    <radialGradient id="felt"><stop stop-color="#339e8c"/><stop offset=".82" stop-color="#16816f"/><stop offset="1" stop-color="#09645d"/></radialGradient>
+    <pattern id="weave" patternUnits="userSpaceOnUse" width="6" height="6"><circle cx="2" cy="2" r="1.2" fill="#082737" opacity=".15"/></pattern>
+    <linearGradient id="wood"><stop stop-color="#9f4025"/><stop offset=".14" stop-color="#d96f2e"/><stop offset=".56" stop-color="#ef9446"/><stop offset=".9" stop-color="#c05831"/><stop offset="1" stop-color="#6d302d"/></linearGradient>
+  </defs>
+  <ellipse cx="364" cy="263" rx="347" ry="225" fill="#332039" opacity=".13"/>
+  <rect x="6" y="36" width="708" height="435" rx="229" fill="url(#wood)" stroke="#222237" stroke-width="6"/>
+  <rect x="6" y="15" width="708" height="435" rx="229" fill="#ffb858" stroke="#222237" stroke-width="6"/>
+  <rect x="14" y="22" width="692" height="418" rx="209" fill="none" stroke="#ffdd93" stroke-width="5"/>
+  <rect x="28" y="37" width="664" height="393" rx="202" fill="#08453e" stroke="#222237" stroke-width="5"/>
+  <rect x="30" y="46" width="660" height="381" rx="193" fill="url(#felt)"/>
+  <rect x="30" y="46" width="660" height="381" rx="193" fill="url(#weave)"/>
+  <rect x="44" y="58" width="632" height="355" rx="181" fill="none" stroke="#9ee6bd" opacity=".72" stroke-width="2.5" stroke-dasharray="8 8"/>
+  <g fill="#aff2cc" opacity=".34">
+    <path d="M111 213Q114 236 131 238Q114 241 111 263Q108 241 91 238Q108 236 111 213ZM142 206L148 215L142 225L136 215Z"/>
+    <path d="M609 213Q612 236 629 238Q612 241 609 263Q606 241 589 238Q606 236 609 213ZM578 248L584 258L578 268L572 258Z"/>
+  </g>
+</svg>

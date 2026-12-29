@@ -14,7 +14,8 @@ import {
 } from 'lucide-react'
 import { Table } from './components/Table'
 import { Logo, Suit } from './components/Pieces'
-import { Hands, Rules, Modal } from './components/Guide'
+import { Modal } from '../../components/Modal'
+import { Hands, Rules } from './components/Guide'
 import { initial, lesson, replay, feedback, allInStart, caseCount, type Progress } from './lessons/replay'
 import { PotBreakdown } from './components/AllIn'
 import { FirstRaise } from './components/FirstRaise'
@@ -37,7 +38,7 @@ function Tip({ text }: { text: string }) {
   )
 }
 
-export default function Tutorial() {
+export default function Tutorial({ home }: { home: string }) {
   const [saved] = useState(resume)
   const [progress, setProgress] = useState(saved.progress)
   const [warning, setWarning] = useState(saved.warning)
@@ -121,10 +122,13 @@ export default function Tutorial() {
     <>
       <header>
         <div className="frame flex items-center justify-between">
-          <h1 className="brand flex items-center">
+          <div className="brand flex items-center">
+            <a className="home-link" href={home} aria-label="Volver a los juegos" title="Volver a los juegos">
+              <ArrowLeft />
+            </a>
             <Logo />
-            Póker en casa
-          </h1>
+            <h1>Póker<span className="house-label"> en casa</span></h1>
+          </div>
           <div className="toolbar flex items-center">
             <button
               className="guide"

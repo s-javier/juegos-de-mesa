@@ -4,9 +4,9 @@ import { Card, Chip, Stack } from './Pieces'
 import { TurnMarkers, dealerPosition } from './TurnMarkers'
 import { AllInPots } from './AllIn'
 import { playerAnswer, type Step } from '../lessons/replay'
-import luna from '../assets/luna.svg'
+import luna from '../../../components/avatars/luna.svg'
 import max from '../assets/max.svg'
-import bruno from '../assets/bruno.svg'
+import bruno from '../../../components/avatars/bruno.svg'
 
 const narrow = matchMedia('(max-width: 620px)')
 function subscribe(callback: () => void) {

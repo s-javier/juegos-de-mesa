@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 264" stroke-linecap="round" stroke-linejoin="round" fill="#242134">
+  <defs>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(22)">
+      <circle cx="4" cy="4" r="1.4" fill="#097d79"/>
+    </pattern>
+    <path id="spark" d="M0-17 Q2-3 13 0 Q2 2 0 17 Q-2 3-13 0 Q-2-2 0-17Z"/>
+    <path id="heart" d="M0 32C-7 22-37 5-37-14C-37-37-10-41 0-22C10-41 37-37 37-14C37 5 7 22 0 32Z"/>
+    <path id="spade" d="M0-40C-7-27-37-12-37 8C-37 28-15 31-5 17Q-5 30-14 38H14Q5 30 5 17C15 31 37 28 37 8C37-12 7-27 0-40Z"/>
+    <path id="ace" fill-rule="evenodd" d="M0 24L8 0H15L23 24H17L15.5 19H7L5.5 24ZM8 14H14L11 5Z"/>
+    <g id="card" stroke="#242134" stroke-width="4">
+      <rect width="124" height="172" rx="13" y="4" fill="#cbaf8d"/>
+      <rect width="124" height="172" rx="13" fill="#fffcf1"/>
+    </g>
+    <g id="chip" stroke="#242134" stroke-width="3.5">
+      <path d="M-44 0V10A44 16 0 0 0 44 10V0Z" fill="currentColor"/>
+      <path d="M-44 0V10A44 16 0 0 0 44 10V0Z" fill="#25162b" opacity=".33" stroke="none"/>
+      <path d="M-33 10V18M-6 15V24M22 13V21M40 6V14" fill="none" stroke="#ffedce" stroke-linecap="butt" stroke-width="9"/>
+      <ellipse rx="44" ry="16" fill="currentColor"/>
+      <path d="M-44-1L-28-1M44 0H28M-33 10L-22 7M21 12L14 8M-6 14V10M-28-10L-18-6M4-14V-10M32-9L21-6" stroke="#fff8dd" fill="none" stroke-width="7" stroke-linecap="butt"/>
+      <ellipse rx="28" ry="10" fill="currentColor" stroke-width="2.3"/>
+    </g>
+  </defs>
+  <path fill="#51ccbc" d="M0 0H480V264H0Z"/>
+  <path fill="#a3efcd" opacity=".32" d="M0 0H67L231 149L147 0H215L241 154L293 0H366L251 154L480 0V78L262 161L480 143V205L263 169L419 264H328L248 173L253 264H173L232 176L76 264H0V239L214 168L0 183V115L218 158L0 48Z"/>
+  <path fill="url(#dots)" opacity=".38" d="M0 0H181Q82 105 0 110ZM480 103Q375 119 311 264H480Z"/>
+  <g fill="#16796e" opacity=".58">
+    <ellipse cx="238" cy="217" rx="166" ry="15"/><ellipse cx="350" cy="216" rx="76" ry="12"/>
+    <ellipse cx="288" cy="235" rx="51" ry="7"/>
+  </g>
+  <g transform="translate(107 72) rotate(-16)">
+    <use href="#card"/>
+    <use href="#ace" x="10" y="11"/>
+    <use href="#spade" transform="translate(21 49) scale(.26)"/>
+    <use href="#spade" transform="translate(55 88) scale(.88)"/>
+  </g>
+  <g transform="translate(234 22) rotate(12)" fill="#f44d46">
+    <rect x="-4" y="4" width="124" height="172" rx="13" fill="#242134" opacity=".28"/>
+    <use href="#card" />
+    <use href="#ace" x="10" y="11"/>
+    <use href="#heart" transform="translate(21 49) scale(.26)"/>
+    <use href="#heart" transform="translate(55 88) scale(.88)"/>
+    <use href="#ace" transform="translate(114 161) rotate(180)"/>
+    <use href="#heart" transform="translate(103 123) scale(-.26)"/>
+  </g>
+  <g color="#f44f44">
+    <use href="#chip" x="355" y="195"/>
+    <use href="#chip" x="352" y="183"/>
+    <use href="#chip" x="355" y="171"/>
+    <use href="#chip" x="351" y="159"/>
+    <use href="#chip" x="352" y="147"/>
+    <use href="#chip" x="355" y="135"/>
+  </g>
+  <g color="#484676">
+    <use href="#chip" x="284" y="212"/>
+    <use href="#chip" x="281" y="200"/>
+    <use href="#chip" x="284" y="188"/>
+  </g>
+  <g transform="translate(125 192) rotate(23)" stroke="#242134">
+    <circle cx="5" cy="1" r="39" fill="#ab3037" stroke-width="4"/>
+    <circle r="39" fill="#f74d45" stroke-width="4"/>
+    <circle r="32" fill="none" stroke="#fff6e0" stroke-width="10.5" stroke-dasharray="12.56 12.56" stroke-linecap="butt"/>
+    <circle r="25" fill="#ff6251" stroke-width="2.8"/>
+    <use href="#spade" transform="scale(.41)" stroke="none" fill="#fff6de"/>
+  </g>
+  <path d="M96 94L74 87M103 78L90 62M117 63L111 51M369 76L383 61M374 92L395 86" fill="none" stroke="#242134" stroke-width="4.5"/>
+  <g fill="#fffae3">
+    <use href="#spark" transform="translate(61 148) scale(.98)"/><use href="#spark" transform="translate(354 33) scale(.69)"/>
+    <use href="#spark" transform="translate(415 115) scale(.86)"/><use href="#spark" transform="translate(216 226) scale(.55)"/>
+  </g>
+  <use href="#spark" transform="translate(160 26) scale(.62)"/><use href="#spark" transform="translate(426 188) scale(.56)"/>
+</svg>
