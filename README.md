@@ -1,10 +1,10 @@
 # Juegos de mesa
 
-La portada permite elegir entre Dudo y Póker. Cada tutorial guarda su avance por separado en el navegador.
+La portada permite elegir entre Dudo y Póker. Toca las piezas o usa las flechas ← y → para recorrer una jugada. La barra de pasos permite saltar a una posición. Abre el nombre del recorrido para elegir otro caso o repetirlo. El navegador guarda el último paso de cada recorrido.
 
 ## Dudo
 
-Practica con Luna y Bruno en una mesa chilena de tres personas. En once pasos puedes agitar el cacho, tocar los dados que cuentan para una pinta, formar un canto, subir, dudar, calzar y comprobar el resultado. Las tiradas son fijas para poder volver atrás y comparar decisiones. El reto final termina cuando solo queda una persona con dados.
+Agita tu cacho, toca una pinta para contarla y sigue los cantos de Luna y Bruno hasta levantar los cachos. «Subir de más» muestra qué pasa si subes en vez de dudar con los mismos dados. El calzo, el último dado, los ases, el canto que se cumple y el duelo final tienen recorridos propios.
 
 La variante básica sigue las secciones «¡A cantar!», «Los ases, los comodines», «¡Dudar y calzar!» y «Cómo termina la partida» de [Puro Cacho](https://purocacho.cl/reglas/). Para cambiar a ases se toma la parte entera de la mitad más uno. Para volver a otra pinta se exige el doble más uno. Jugamos sin pasar ni obligar. Las cantidades de jugadores de las fichas son orientativas para una mesa en casa. Los minutos estiman la duración del tutorial.
 
@@ -12,11 +12,11 @@ El calzo está disponible con al menos la mitad de los dados iniciales en juego 
 
 ## Póker en casa
 
-Tutorial en español para cuatro personas que quieren aprender Texas Hold’em sin límite con fichas sin dinero. Hay una mano guiada, tres retos de comparación y dos casos interactivos de all-in. Abre «All-in» para practicar la devolución de una apuesta sin igualar y el reparto de un bote secundario. En ambos casos se iguala con las últimas 8 fichas en el river. Las apuestas de ejemplo tienen importes predeterminados.
+Sigue una mano de Texas Hold’em sin límite con cuatro personas y fichas sin dinero. Toca las cartas al final para comparar las mejores cinco de cada mano. El empate, la carta de desempate, el color y los casos de all-in se pueden abrir por separado.
 
 ### Turnos y apuestas
 
-Desde cualquier paso, abre «Turnos y apuestas» en la barra superior. Al volver al tutorial se recupera la mano anterior. Practica el orden tocando los asientos, pasa la D entre manos, ajusta el total de una subida y compara una mesa de cuatro con una partida de dos. Los importes se pueden escribir o ajustar con los botones de suma y resta.
+El menú de recorridos incluye el orden de juego, el movimiento de la D, las subidas, las retiradas y el juego entre dos. Los números junto a los asientos indican el orden de los turnos pendientes. Abre «Subida inicial» para probar totales de 2 a 6 fichas sin interrumpir la mano.
 
 ## Uso
 

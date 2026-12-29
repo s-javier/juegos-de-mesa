@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowLeft, CircleCheck, CircleAlert, Equal, Plus } from 'lucide-react'
+import { CircleCheck, CircleAlert, Equal, Plus } from 'lucide-react'
 import { previewFirstRaise } from '../lessons/replay'
 import { minimumTotal, type Table } from '../rules/holdem'
 import { Chip } from './Pieces'
@@ -18,16 +18,13 @@ function Term({ amount, label }: { amount: number; label: string }) {
   )
 }
 
-export function FirstRaise({ table, close }: { table: Table; close: () => void }) {
+export function FirstRaise({ table }: { table: Table }) {
   const [total, setTotal] = useState(() => minimumTotal(table))
   const { current, increase, minimum, kind, next } = previewFirstRaise(table, total)
   const amounts = Array.from({ length: minimum - current + 3 }, (_, i) => current + i)
   return (
     <div className="first-raise">
-      <p>
-        Para calcular el <strong>mínimo para subir</strong>, suma la apuesta actual y el último incremento
-        completo. Como nadie ha subido, usamos la ciega grande de Bruno ({current}) como incremento mínimo.
-      </p>
+      <p>Bruno puso {current}. Suma al menos otra ciega grande para subir.</p>
       <fieldset>
         <legend>Prueba un total de fichas</legend>
         <div className="raise-options">
@@ -61,26 +58,18 @@ export function FirstRaise({ table, close }: { table: Table; close: () => void }
           }
         </strong>
         {kind === 'call' ? (
-          <>Cubres las {current} fichas de Bruno sin subir. Es la forma más barata de seguir en la mano.</>
+          'Cubres las 2 de Bruno.'
         ) : kind === 'short' ? (
-          <>
-            Solo aumentas {increase} ficha. Para subir necesitas añadir al menos {table.minRaise}. El mínimo
-            es {current} + {table.minRaise} = {minimum}.
-          </>
+          'El mínimo es ' + minimum + '.'
         ) : (
           <>
-            Igualas {current} y añades {increase} más. Si Luna quiere volver a subir, su mínimo es{' '}
+            Siguiente mínimo ·{' '}
             <b>
               {total} + {increase} = {next}
             </b>
-            .
           </>
         )}
       </div>
-      <button className="primary w-full" onClick={close}>
-        <ArrowLeft size={21} />
-        Volver a mi turno
-      </button>
     </div>
   )
 }

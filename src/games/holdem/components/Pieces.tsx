@@ -8,9 +8,7 @@ const shapes = {
 }
 
 export function Suit({ s, x = 0, y = 0, size = 44 }: { s: string; x?: number; y?: number; size?: number }) {
-  return (
-    <path transform={`translate(${x} ${y}) scale(${size / 44})`} d={shapes[s as keyof typeof shapes]} />
-  )
+  return <path transform={`translate(${x} ${y}) scale(${size / 44})`} d={shapes[s as keyof typeof shapes]} />
 }
 export function Logo() {
   return (
@@ -63,7 +61,7 @@ export function Card({
     <g
       transform={`translate(${x} ${y}) rotate(${angle}) scale(${w / 100})`}
       role="img"
-      aria-label={cardName(c)}
+      aria-label={cardName(c) + (lit ? ', destacada' : '')}
     >
       <rect x="-49" y="-64" width="101" height="140" rx="11" fill="#17201a" opacity=".42" />
       {lit && (
@@ -84,22 +82,26 @@ export function Card({
         width="100"
         height="140"
         rx="10"
-        fill="#fffef8"
+        fill={lit ? '#ffe477' : '#fffef8'}
         stroke="#221e19"
         strokeWidth={w > 78 ? 3.6 : 4.6}
       />
+      {lit && (
+        <path
+          d="M-14 50l10 9 20-20"
+          fill="none"
+          stroke="#105740"
+          strokeWidth="7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      )}
       {c ? (
         <g fill={color}>
           <Suit s={s} size={48} y={2} />
           {[0, 180].map((angle) => (
             <g key={angle} transform={`rotate(${angle})`}>
-              <text
-                x="-33"
-                y="-37"
-                textAnchor="middle"
-                fontWeight="1000"
-                fontSize={label === '10' ? 27 : 34}
-              >
+              <text x="-33" y="-37" textAnchor="middle" fontWeight="1000" fontSize={label === '10' ? 27 : 34}>
                 {label}
               </text>
               <Suit s={s} x={-33} y={-23} size={20} />
@@ -118,16 +120,7 @@ export function Card({
             stroke="#bc322f"
             strokeWidth="2"
           />
-          <rect
-            x="-34"
-            y="-54"
-            width="68"
-            height="108"
-            rx="4"
-            fill="none"
-            stroke="#ffe3b3"
-            strokeWidth="2"
-          />
+          <rect x="-34" y="-54" width="68" height="108" rx="4" fill="none" stroke="#ffe3b3" strokeWidth="2" />
         </>
       )}
     </g>

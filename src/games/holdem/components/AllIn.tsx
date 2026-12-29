@@ -122,27 +122,3 @@ export function AllInPots({ table, small, active }: { table: Table; small: boole
     </>
   )
 }
-
-export function PotBreakdown({ table, initialPot }: { table: Table; initialPot: number }) {
-  const pots = table.pots
-  if (!pots) return null
-  const paid = pots.every((p) => p.awardedTo)
-  return (
-    <div className="payouts" aria-label={paid ? 'Premios' : 'Cómo se forma cada bote'}>
-      {pots.map((p, i) => {
-        const perPlayer = (p.amount - (i === 0 ? initialPot : 0)) / p.eligible.length
-        const terms = [...(i === 0 ? [initialPot] : []), ...p.eligible.map(() => perPlayer)]
-        return (
-          <div key={i}>
-            <strong>{label(i, pots.length)}</strong>
-            <span>{paid ? p.awardedTo?.map((n) => players[n]).join(' y ') : terms.join(' + ')}</span>
-            <b>
-              {paid ? '+' : '= '}
-              {p.amount}
-            </b>
-          </div>
-        )
-      })}
-    </div>
-  )
-}

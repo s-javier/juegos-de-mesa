@@ -48,7 +48,16 @@ export function TurnMarkers({ table, small }: { table: Table; small: boolean }) 
             role="img"
             aria-label={`${players[i]} · ${amount} en esta ronda`}
           >
-            <g className="deal" key={amount}>
+            <g
+              className="bet"
+              key={amount}
+              style={
+                {
+                  '--from-x': [-105, -71, -75, 71][i] + 'px',
+                  '--from-y': [86, 85, -39, 85][i] + 'px',
+                } as React.CSSProperties
+              }
+            >
               <rect
                 x="-30"
                 y="-16"

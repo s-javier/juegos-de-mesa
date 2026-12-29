@@ -1,182 +1,223 @@
 {
   "id": "turnos-y-apuestas",
   "objective": "Dirigir una mano en casa, identificar quién habla, calcular subidas y reconocer cuándo termina la ronda.",
-  "sections": ["Turnos", "Apuestas", "Dos jugadores"],
-  "steps": [
+  "flows": [
     {
-      "id": "primero",
-      "section": 0,
-      "street": "Preflop",
-      "title": "¿Quién empieza?",
-      "body": "La D indica que Luna reparte. Max pone la ciega pequeña (1) y Bruno la grande (2). Antes del flop empieza quien está a la izquierda de la **ciega grande**.",
-      "question": "Sigue el sentido del reloj y toca a quien empieza.",
-      "hint": "Parte desde Bruno y avanza un asiento en sentido horario.",
-      "success": "Empiezas tú. Las ciegas cuentan como fichas apostadas, pero Max y Bruno aún tendrán su turno."
+      "id": "turnos",
+      "title": "Orden de juego",
+      "steps": [
+        {
+          "id": "primero",
+          "title": "Antes del flop",
+          "body": "Empiezas tú, a la izquierda de la ciega grande.",
+          "next": "Igualar todos"
+        },
+        {
+          "id": "opcion",
+          "title": "El turno de Bruno",
+          "body": "Todos han puesto 2. La ciega grande aún puede pasar o subir.",
+          "next": "Bruno pasa"
+        },
+        {
+          "id": "abrir-flop",
+          "title": "Después del flop",
+          "body": "Empieza Max, a la izquierda de la D. El turno sigue en sentido horario.",
+          "next": "Pasar todos"
+        },
+        {
+          "id": "pasan",
+          "title": "Nadie apuesta",
+          "body": "La ronda se cierra cuando todos pasan.",
+          "next": "Repartir turn"
+        },
+        {
+          "id": "turn",
+          "title": "Cuarta carta",
+          "body": "Max vuelve a abrir. Esta vez pasa y Bruno apuesta 4.",
+          "next": "Ver apuestas",
+          "after": "pasan"
+        },
+        {
+          "id": "vuelve",
+          "title": "Vuelve a Max",
+          "body": "Luna y tú igualaron. Max había pasado y ahora debe 4.",
+          "next": "Max se retira"
+        },
+        {
+          "id": "abrir-river",
+          "title": "El turno salta a Bruno",
+          "body": "Max se retiró. Abre el siguiente jugador activo a la izquierda de la D."
+        }
+      ]
     },
     {
-      "id": "opcion",
-      "section": 0,
-      "street": "Preflop",
-      "title": "¿Todos listos?",
-      "body": "Tú y Luna igualaron. Max agregó 1. Todos tienen 2 fichas delante, pero Bruno solo puso la ciega obligatoria.",
-      "question": "¿Ya se puede repartir el flop?",
-      "choices": ["Sí, repartir", "Falta Bruno"],
-      "hint": "Poner la ciega grande no reemplaza el turno de decidir.",
-      "success": "Bruno puede pasar o subir. Elige pasar. Se cierra la ronda porque todos tuvieron su turno y nadie debe fichas."
+      "id": "boton",
+      "title": "Mover la D",
+      "steps": [
+        {
+          "id": "mover",
+          "title": "Fin de la mano",
+          "body": "La D avanza un asiento en sentido horario.",
+          "next": "Pasar la D"
+        },
+        {
+          "id": "rotar",
+          "title": "Reparte Max",
+          "body": "Las ciegas avanzan con la D. Bruno pone 1 y tú pones 2.",
+          "after": "mover",
+          "next": "Pasar la D"
+        },
+        {
+          "id": "rotar-1",
+          "title": "Reparte Bruno",
+          "body": "Pones 1, Luna pone 2 y empieza Max.",
+          "after": "mover",
+          "rotation": 1,
+          "next": "Pasar la D"
+        },
+        {
+          "id": "rotar-2",
+          "title": "Ahora repartes tú",
+          "body": "Luna y Max ponen las ciegas. Empieza Bruno.",
+          "after": "mover",
+          "rotation": 2,
+          "next": "Pasar la D"
+        },
+        {
+          "id": "rotar-3",
+          "title": "La D vuelve a Luna",
+          "body": "Max y Bruno ponen las ciegas. Te toca empezar.",
+          "after": "mover",
+          "rotation": 3
+        }
+      ]
     },
     {
-      "id": "abrir-flop",
-      "section": 0,
-      "street": "Flop",
-      "title": "Cambia el inicio",
-      "body": "Desde el flop empieza la primera persona que pueda apostar a la izquierda de la **D**. Esta regla también vale en el turn y el river.",
-      "question": "¿Quién abre el flop?",
-      "hint": "La D sigue con Luna. Avanza un asiento en sentido horario.",
-      "success": "Max empieza. Las apuestas de la ronda vuelven a cero y las 8 fichas anteriores quedan en el bote."
+      "id": "apuestas",
+      "title": "Subir e igualar",
+      "steps": [
+        {
+          "id": "subir",
+          "title": "De 4 a 10",
+          "body": "Max apuesta 4 y Bruno iguala. Sube 6 más.",
+          "next": "Subir a 10"
+        },
+        {
+          "id": "subida",
+          "title": "Los demás responden",
+          "body": "Tu subida devuelve el turno a Luna, Max y Bruno.",
+          "next": "Ver respuestas",
+          "after": "subir"
+        },
+        {
+          "id": "completar",
+          "title": "Bruno ya puso 4",
+          "body": "Luna y Max igualan. A Bruno solo le faltan 6.",
+          "next": "Añadir 6"
+        },
+        {
+          "id": "completo",
+          "title": "Todos igualan a 10",
+          "body": "Las 40 fichas se suman a las 8 que había en el bote.",
+          "after": "completar"
+        }
+      ]
     },
     {
-      "id": "pasan",
-      "section": 0,
-      "street": "Flop",
-      "title": "Todos pasan",
-      "body": "Max, Bruno, tú y Luna pasaron en ese orden. Nadie abrió una apuesta.",
-      "question": "¿Qué toca ahora?",
-      "choices": ["Repartir el turn", "Otra vuelta"],
-      "hint": "Todos pudieron actuar y nadie debe fichas.",
-      "success": "Termina la ronda. Se descubre el turn y vuelve a empezar Max. La D se queda con Luna hasta que termine la mano."
+      "id": "minimos",
+      "title": "Subida mínima",
+      "steps": [
+        {
+          "id": "minima",
+          "title": "De 2 a 6",
+          "body": "Subiste 4. Luna tiene que aumentar al menos otras 4.",
+          "next": "Subir a 10"
+        },
+        {
+          "id": "minimo",
+          "title": "Luna sube a 10",
+          "body": "La última subida completa fija el incremento mínimo.",
+          "next": "Max sube a 18",
+          "after": "minima"
+        },
+        {
+          "id": "resubir",
+          "title": "De 10 a 18",
+          "body": "Max subió 8. El mínimo para Bruno es 18 + 8.",
+          "next": "Subir a 26"
+        },
+        {
+          "id": "resubida",
+          "title": "Bruno sube a 26",
+          "body": "Ya había puesto 2 de ciega. Añade 24.",
+          "after": "resubir"
+        }
+      ]
     },
     {
-      "id": "vuelve",
-      "section": 0,
-      "street": "Turn",
-      "title": "¿A quién le toca?",
-      "body": "Max pasó. Bruno apostó **4**. Tú y Luna igualaron. Ya se dio una vuelta.",
-      "question": "¿Quién debe responder a la apuesta?",
-      "hint": "Quien pasó antes de una apuesta tiene que decidir si iguala, sube o se retira.",
-      "success": "Max vuelve a tener turno porque aún debe 4. Decide retirarse. Los tres que siguen igualaron y se cierra el turn."
+      "id": "retiro",
+      "title": "Ganar sin mostrar",
+      "steps": [
+        {
+          "id": "retirados",
+          "title": "Solo queda Luna por decidir",
+          "body": "Max apostó 4. Bruno y tú se retiraron.",
+          "next": "Luna se retira"
+        },
+        {
+          "id": "solo",
+          "title": "Max gana sin mostrar",
+          "body": "Recupera sus 4 y se lleva las 8 del bote.",
+          "after": "retirados"
+        }
+      ]
     },
     {
-      "id": "abrir-river",
-      "section": 0,
-      "street": "River",
-      "title": "Un asiento menos",
-      "body": "Luna sigue con la D. Max se retiró en el turn. Quedan tres personas en la mano.",
-      "question": "¿Quién empieza el river?",
-      "hint": "Desde la D, salta a quienes se retiraron o ya apostaron todas sus fichas.",
-      "success": "Empieza Bruno. Se salta a Max porque se retiró. La ronda sigue contigo y termina con Luna si nadie apuesta."
+      "id": "pareja",
+      "title": "Dos jugadores",
+      "steps": [
+        {
+          "id": "dos-antes",
+          "title": "La D pone la pequeña",
+          "body": "Repartes y actúas primero. Añade 1 para igualar.",
+          "next": "Igualar"
+        },
+        {
+          "id": "dos-despues",
+          "title": "Después del flop",
+          "body": "Max pasó y llegó el flop. Ahora empieza él y tú juegas al final.",
+          "next": "Nueva mano"
+        },
+        {
+          "id": "dos-cambio",
+          "title": "La D pasa a Max",
+          "body": "Max pone la ciega pequeña y empieza antes del flop."
+        }
+      ]
     },
     {
-      "id": "sin-fichas",
-      "section": 0,
-      "street": "Flop",
-      "title": "En juego, sin turno",
-      "body": "En otra mano, Max puso sus últimas 2 fichas antes del flop. Sigue en juego y conserva sus cartas.",
-      "question": "¿Quién abre las apuestas del flop?",
-      "hint": "Max está all-in. Puede ganar el bote, pero ya no puede apostar.",
-      "success": "Bruno empieza. Max conserva el derecho a ganar el bote, pero se salta su turno porque está all-in."
-    },
-    {
-      "id": "mover",
-      "section": 0,
-      "street": "Nueva mano",
-      "title": "Pasa la D",
-      "body": "La mano terminó y los cuatro siguen en la partida. Mueve la D un asiento en sentido horario. Las dos ciegas también avanzan.",
-      "question": "¿A quién le toca repartir ahora?",
-      "hint": "El primer asiento a la izquierda de Luna es el de Max.",
-      "success": "Max reparte. Prueba «Siguiente mano» para ver cómo cambian las ciegas y los turnos."
-    },
-    {
-      "id": "subir",
-      "section": 1,
-      "street": "Flop",
-      "title": "Sube la apuesta",
-      "body": "La apuesta mínima para abrir es la ciega grande, **2 fichas**. Max apostó 4 y Bruno igualó. Te toca.",
-      "question": "Sube 6 más que Max. ¿A qué total subes?",
-      "hint": "Al decir «subo a» anuncias el total de la ronda. Suma 6 a las 4 de Max.",
-      "success": "Subes a 10. Como aún no habías puesto fichas en el flop, aportas 10. Luna, Max y Bruno deben responder."
-    },
-    {
-      "id": "completar",
-      "section": 1,
-      "street": "Flop",
-      "title": "¿Cuánto falta?",
-      "body": "Luna igualó tus 10 y Max añadió 6. Bruno ya puso 4. Si iguala, todos habrán respondido a tu subida.",
-      "question": "¿Cuánto debe añadir Bruno para igualar?",
-      "choices": ["4 fichas", "6 fichas", "10 fichas"],
-      "hint": "Resta lo que Bruno ya puso al total de 10.",
-      "success": "Bruno añade 6. La ronda termina con 10 por persona. Se suman 40 a las 8 del preflop. En casa, ahora pueden juntar las fichas."
-    },
-    {
-      "id": "minima",
-      "section": 1,
-      "street": "Preflop",
-      "title": "La subida mínima",
-      "body": "En otra mano subiste de **2 a 6**. El incremento fue de 4. Para volver a subir, Luna debe aumentar al menos ese mismo importe.",
-      "question": "¿A qué total puede subir Luna como mínimo?",
-      "hint": "Suma el último incremento completo (6 menos 2) a la apuesta vigente de 6.",
-      "success": "Luna sube a 10. El mínimo depende del último incremento completo. En esta modalidad no hay un número fijo de subidas."
-    },
-    {
-      "id": "resubir",
-      "section": 1,
-      "street": "Preflop",
-      "title": "Ahora decide Bruno",
-      "body": "Luna subió a 10 y Max volvió a subir a **18**. Bruno ya puso la ciega grande de 2.",
-      "question": "¿Cuál es el nuevo total mínimo para subir?",
-      "hint": "Max aumentó la apuesta de 10 a 18. Suma ese incremento a 18.",
-      "success": "Bruno sube a 26 y añade 24 porque ya puso 2. El incremento mínimo es 8. Solo un all-in permite subir menos."
-    },
-    {
-      "id": "retirados",
-      "section": 1,
-      "street": "Flop",
-      "title": "La última decisión",
-      "body": "En otro flop, Max apuesta 4. Bruno y tú se retiran. Luna tiene la última palabra.",
-      "question": "¿Qué ocurre si Luna también se retira?",
-      "choices": ["Max cobra", "Se reparte el turn"],
-      "hint": "Si solo queda una persona, no hace falta comparar cartas.",
-      "success": "Termina la mano. Max recupera sus 4 y gana las 8 del bote sin mostrar sus cartas."
-    },
-    {
-      "id": "dos-antes",
-      "section": 2,
-      "street": "Preflop",
-      "title": "Solo dos jugadores",
-      "body": "La mano empieza solo contigo y Max. En el mano a mano, la **D pone la ciega pequeña** (1) y el rival la grande (2).",
-      "question": "Tienes la D. ¿Quién empieza antes del flop?",
-      "hint": "Empieza quien sigue a la ciega grande. Con dos jugadores, es quien reparte.",
-      "success": "Empiezas tú. Igualas añadiendo 1 y Max pasa. Ya pueden repartir el flop."
-    },
-    {
-      "id": "dos-despues",
-      "section": 2,
-      "street": "Flop",
-      "title": "Se invierte el orden",
-      "body": "Con las tres primeras cartas en la mesa, la D vuelve a hablar al final.",
-      "question": "¿Quién empieza el flop, el turn y el river?",
-      "hint": "Busca la única persona a la izquierda de la D.",
-      "success": "Max empieza y tú actúas después. Este orden se mantiene en cada ronda posterior al preflop mientras ambos puedan apostar."
-    },
-    {
-      "id": "dos-cambio",
-      "section": 2,
-      "street": "Nueva mano",
-      "title": "Cambio de repartidor",
-      "body": "La D pasó a Max y pusieron las ciegas para la mano siguiente.",
-      "question": "¿Quién decide primero esta vez?",
-      "hint": "Max pone la pequeña y tú la grande. Es el preflop.",
-      "success": "Primero actúa Max. Cuando aparezca el flop, empezarás tú."
-    },
-    {
-      "id": "dos-all-in",
-      "section": 2,
-      "street": "Flop",
-      "title": "¿Quedan apuestas?",
-      "body": "En otra mano, Max va all-in con 8. Tú igualaste y aún tienes fichas. Nadie más juega esta mano.",
-      "question": "¿Qué haces con el turn y el river?",
-      "choices": ["Volver a apostar", "Repartir ambas"],
-      "hint": "La apuesta está cubierta y nadie puede responder a otra.",
-      "success": "Se reparten las dos cartas sin más apuestas. Ganas con doble pareja de ases y reyes. Si todos están all-in también se completa la mesa."
+      "id": "sin-turno",
+      "title": "All-in y turnos",
+      "steps": [
+        {
+          "id": "sin-fichas",
+          "title": "All-in entre cuatro",
+          "body": "Max ya puso todas sus fichas. Sigue en juego, pero abre Bruno.",
+          "next": "Ver con dos"
+        },
+        {
+          "id": "dos-all-in",
+          "title": "All-in entre dos",
+          "body": "Igualaste las últimas 8 de Max. Nadie puede responder a otra apuesta.",
+          "next": "Repartir ambas"
+        },
+        {
+          "id": "sin-apuestas",
+          "title": "Sin más apuestas",
+          "body": "Se reparten turn y river. Ganas con doble pareja de ases y reyes.",
+          "after": "dos-all-in"
+        }
+      ]
     }
   ]
 }

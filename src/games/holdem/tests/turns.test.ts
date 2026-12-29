@@ -2,49 +2,28 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import content from '../lessons/turns.json' with { type: 'json' }
 import hand from '../lessons/home.json' with { type: 'json' }
-import { steps, sections, openPractice, exercise, assess, validPractice } from '../lessons/turns.ts'
+import { exercise as scene, turnTable } from '../lessons/turns.ts'
 import { positions, start, deal, play, minimumTotal, cost, visible } from '../rules/holdem.ts'
 
-const scene = (id: string) => exercise({ id, solved: false, rotation: 0 })
-
-test('turnos: contenido completo, soluciones únicas y reproducción sin efectos acumulados', () => {
+test('turnos: recorridos completos y reproducción sin efectos acumulados', () => {
   assert.ok(content.id && content.objective)
-  assert.equal(new Set(steps.map((s) => s.id)).size, steps.length)
-  assert.deepEqual(
-    [...new Set(steps.map((s) => s.section))],
-    sections.map((_, i) => i),
-  )
-  for (const [i, step] of steps.entries()) {
-    assert.ok(step.title && step.body && step.street && step.question && step.hint && step.success, step.id)
-    const p = openPractice(i)
-    assert.ok(validPractice(p))
-    const ex = exercise(p)
-    const answers =
-      ex.kind === 'player'
-        ? [0, 1, 2, 3]
-        : ex.kind === 'raise'
-          ? Array.from({ length: 101 }, (_, n) => n)
-          : step.choices!.map((_, j) => j)
-    assert.deepEqual(
-      answers.filter((n) => !assess(p, ex, n)),
-      [ex.answer],
-      step.id,
-    )
-    assert.deepEqual(ex, exercise({ ...p, solved: true }))
-    assert.equal(
-      ex.before.balances.reduce((a, b) => a + b, ex.before.pot),
-      ex.after.balances.reduce((a, b) => a + b, ex.after.pot),
-      step.id,
-    )
-  }
-  assert.ok(!validPractice({ ...openPractice(), id: 'inexistente' }))
-  assert.ok(!validPractice({ ...openPractice(), rotation: 2 }))
+  for (const flow of content.flows)
+    for (const step of flow.steps) {
+      const t = turnTable(step)
+      assert.deepEqual(t, turnTable(step))
+      const { before, after } = scene(('after' in step && step.after) || step.id)
+      assert.equal(
+        before.balances.reduce((a, b) => a + b, before.pot),
+        after.balances.reduce((a, b) => a + b, after.pot),
+        step.id,
+      )
+    }
 })
 
 test('las ciegas y el primer turno rotan con el botón en los cuatro asientos', () => {
   for (let i = 0; i < 4; i++) {
     const dealer = (2 + i) % 4
-    const { after } = exercise({ id: 'mover', solved: true, rotation: i })
+    const { after } = scene('mover', i)
     assert.equal(after.dealer, dealer)
     assert.equal(after.paid[(dealer + 1) % 4], 1)
     assert.equal(after.paid[(dealer + 2) % 4], 2)
@@ -93,9 +72,9 @@ test('subida mínima, respuesta de los rivales y cierre al completar 40 fichas e
   assert.equal(cost(complete.before), 6)
   assert.deepEqual(complete.after.pending, [])
   assert.equal(complete.after.pot, 48)
-  assert.equal(scene('minima').answer, 10)
+  assert.equal(minimumTotal(scene('minima').before), 10)
   const again = scene('resubir')
-  assert.equal(again.answer, 26)
+  assert.equal(minimumTotal(again.before), 26)
   assert.equal(again.before.balances[3] - again.after.balances[3], 24)
   assert.deepEqual(scene('retirados').after.won, [2])
   assert.equal(scene('retirados').after.shown, false)

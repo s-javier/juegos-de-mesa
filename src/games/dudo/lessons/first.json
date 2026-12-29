@@ -1,10 +1,9 @@
 {
   "game": "dudo",
   "id": "primera-partida",
-  "version": 2,
+  "version": 3,
   "edition": "chilena-basica",
   "objective": "Cantar, subir, dudar y decidir cuándo calzar contando las pintas y los ases de toda la mesa.",
-  "phases": ["La mesa", "El canto", "Dudar", "Calzar", "Ases", "Reto final"],
   "rounds": {
     "opening": [
       [4, 2, 1, 4, 6],
@@ -26,142 +25,316 @@
     ],
     "last": [[3], [3, 1, 6], [4, 2]]
   },
-  "steps": [
+  "flows": [
     {
-      "id": "mesa",
-      "phase": 0,
+      "id": "ronda",
+      "title": "Primera ronda",
       "round": "opening",
-      "title": "¡A agitar los cachos!",
-      "body": "Cada persona tiene un **cacho** (vaso de cuero) y **5 dados**. Ganas si eres la última persona con dados en la mesa.",
-      "detail": "Agita tu cacho y déjalo boca abajo. Solo tú puedes ver tus dados.",
-      "next": "Agitar mi cacho"
+      "steps": [
+        {
+          "id": "mesa",
+          "title": "Agita tu cacho",
+          "body": "Cinco dados por persona. Gana quien conserve el último.",
+          "next": "Agitar"
+        },
+        {
+          "id": "contar",
+          "title": "Mira tus dados",
+          "body": "Toca una pinta para contarla. El as es comodín.",
+          "next": "Contar cuatros"
+        },
+        {
+          "id": "cuatros",
+          "title": "Tres cuatros",
+          "body": "Tus dos cuatros y el as cuentan juntos.",
+          "next": "Cantar"
+        },
+        {
+          "id": "cantar",
+          "title": "Tu primer canto",
+          "body": "Dices que hay al menos tres cuatros entre todos.",
+          "next": "Turno de Luna",
+          "bidder": 0,
+          "bid": {
+            "count": 3,
+            "face": 4
+          }
+        },
+        {
+          "id": "pinta",
+          "title": "Luna sube la pinta",
+          "body": "Mantiene la cantidad y cambia cuatros por cincos.",
+          "next": "Turno de Bruno",
+          "bidder": 1,
+          "bid": {
+            "count": 3,
+            "face": 5
+          }
+        },
+        {
+          "id": "subir",
+          "title": "Bruno sube la cantidad",
+          "body": "Al subir de tres a cuatro, puede bajar la pinta.",
+          "next": "Subir a cinco",
+          "bidder": 2,
+          "bid": {
+            "count": 4,
+            "face": 4
+          }
+        },
+        {
+          "id": "cinco",
+          "title": "Cinco cuatros",
+          "body": "Necesitas dos más entre los dados ocultos.",
+          "next": "Turno de Luna",
+          "bidder": 0,
+          "bid": {
+            "count": 5,
+            "face": 4
+          }
+        },
+        {
+          "id": "seis",
+          "title": "Luna sube a seis",
+          "body": "Cada canto debe superar al anterior.",
+          "next": "Turno de Bruno",
+          "bidder": 1,
+          "bid": {
+            "count": 6,
+            "face": 4
+          }
+        },
+        {
+          "id": "dudar",
+          "title": "Bruno canta siete",
+          "body": "Si crees que hay menos, duda y levanta los cachos.",
+          "next": "¡Dudo!",
+          "bidder": 2,
+          "bid": {
+            "count": 7,
+            "face": 4
+          }
+        },
+        {
+          "id": "recuento",
+          "title": "Hay seis cuatros",
+          "body": "Cuatro cuatros y dos ases. Bruno pierde un dado y abre la próxima ronda.",
+          "bidder": 2,
+          "bid": {
+            "count": 7,
+            "face": 4
+          },
+          "doubt": 0
+        }
+      ]
     },
     {
-      "id": "contar",
-      "phase": 0,
+      "id": "arriesgar",
+      "title": "Subir de más",
       "round": "opening",
-      "title": "Mira tus dados",
-      "body": "Cada cara se llama **pinta**. El 1, o **as**, es comodín y puede valer por cualquier otra pinta.",
-      "question": "Toca todos tus dados que cuentan como un 4.",
-      "hint": "Busca los dos cuatros y el dado con un solo punto rojo.",
-      "success": "¡Son tres! Tienes dos cuatros y un as. Ahora imagina cuántos habrá entre todos.",
-      "next": "Mi primer canto"
+      "steps": [
+        {
+          "id": "arriesgar",
+          "title": "El mismo canto de Bruno",
+          "body": "Bruno canta siete cuatros. Esta vez subes sin saber si hay ocho.",
+          "next": "Subir a ocho",
+          "bidder": 2,
+          "bid": {
+            "count": 7,
+            "face": 4
+          }
+        },
+        {
+          "id": "ocho",
+          "title": "Luna duda de tu canto",
+          "body": "Si no llegan a ocho, pierdes un dado.",
+          "next": "Revelar",
+          "bidder": 0,
+          "bid": {
+            "count": 8,
+            "face": 4
+          }
+        },
+        {
+          "id": "perder",
+          "title": "Solo había seis",
+          "body": "Tu canto era demasiado alto. Pierdes un dado y abres la próxima ronda.",
+          "bidder": 0,
+          "bid": {
+            "count": 8,
+            "face": 4
+          },
+          "doubt": 1
+        }
+      ]
     },
     {
-      "id": "cantar",
-      "phase": 1,
-      "round": "opening",
-      "title": "Tu primer canto",
-      "body": "Empiezas tú. Cantar es decir cuántos dados de una pinta hay **como mínimo en toda la mesa**. Puedes exagerar para engañar.",
-      "question": "Si cantas «tres cuatros», ¿qué afirmas?",
-      "choices": [
-        "Tengo tres cuatros en mi cacho",
-        "Hay al menos tres cuatros entre todos",
-        "Hay exactamente tres cuatros en total"
-      ],
-      "errors": [
-        "También cuentan los dados ocultos de Luna y Bruno.",
-        "",
-        "Si hubiera cuatro, tu canto seguiría siendo cierto."
-      ],
-      "hint": "El canto es un mínimo. Cuenta tus dados y los de los demás.",
-      "success": "Cantas tres cuatros. Con tus dados ya sabes que hay al menos tres. Ahora le toca a Luna.",
-      "next": "Ver cómo suben"
-    },
-    {
-      "id": "subir",
-      "phase": 1,
-      "round": "opening",
-      "title": "Sube el canto",
-      "body": "Luna subió a **tres cincos** y Bruno a **cuatro cuatros**. Puedes subir la pinta con la misma cantidad, o subir la cantidad y elegir otra pinta.",
-      "question": "Prueba a subir la cantidad en uno sin cambiar la pinta.",
-      "hint": "Suma uno a los cuatro dados de Bruno y conserva la cara con cuatro puntos.",
-      "success": "Cantaste cinco cuatros. En tu cacho ya cuentas tres. Necesitas al menos dos más entre Luna y Bruno.",
-      "next": "Ver el siguiente canto"
-    },
-    {
-      "id": "dudar",
-      "phase": 2,
-      "round": "opening",
-      "title": "¿Le crees a Bruno?",
-      "body": "Luna cantó seis cuatros y Bruno subió a **siete**. Si dudas, todos levantan los cachos.",
-      "detail": "Si hay menos de siete, Bruno pierde un dado. Si hay siete o más, lo pierdes tú. Con **«¡Calzo!»** apuestas a que hay justo siete.",
-      "question": "¿Qué le respondes a Bruno?",
-      "hint": "Ya cuentas tres. Para que Bruno tenga razón, tiene que haber al menos cuatro más entre los diez dados ocultos.",
-      "next": "Practicar el calzo"
-    },
-    {
-      "id": "calzar",
-      "phase": 3,
+      "id": "calzo",
+      "title": "Calzar",
       "round": "eight",
-      "bid": {
-        "count": 3,
-        "face": 5
-      },
-      "title": "¿Justo tres cincos?",
-      "body": "Bruno canta **tres cincos**. Con **«¡Calzo!»** ganas un dado si hay exactamente tres. Con más o con menos, pierdes uno.",
-      "detail": "Para calzar debe quedar al menos **la mitad de los dados iniciales**.",
-      "question": "¿Qué dirías si crees que hay justo tres?",
-      "hint": "Dudar significa que crees que hay menos. Para ganar un dado tienes que acertar la cantidad exacta.",
-      "next": "Probar el límite"
+      "steps": [
+        {
+          "id": "calzar",
+          "title": "El canto exacto",
+          "body": "Quedan 8 de 15 dados. Puedes calzar si crees que hay justo tres cincos.",
+          "next": "¡Calzo!",
+          "bidder": 2,
+          "bid": {
+            "count": 3,
+            "face": 5
+          }
+        },
+        {
+          "id": "ganar",
+          "title": "¡Justo tres!",
+          "body": "Dos cincos y un as. Ganas un dado y abres la próxima ronda.",
+          "bidder": 2,
+          "bid": {
+            "count": 3,
+            "face": 5
+          },
+          "calzo": 0
+        }
+      ]
     },
     {
-      "id": "limite",
-      "phase": 3,
+      "id": "limites",
+      "title": "El último dado",
       "round": "seven",
-      "alternative": "last",
-      "bid": {
-        "count": 2,
-        "face": 3
-      },
-      "title": "Tu último dado",
-      "body": "Bruno canta **dos treses**. Con menos de 8 dados en juego, solo puedes calzar si te queda **un dado**.",
-      "question": "Elige la mano que te permite calzar.",
-      "hint": "Elige «1 dado» y luego «¡Calzo!». Si fallas, pierdes tu último dado y sales de la partida.",
-      "next": "Practicar con ases"
+      "steps": [
+        {
+          "id": "limite",
+          "title": "Calzo bloqueado",
+          "body": "Quedan 7 de 15 dados. Con menos de la mitad, necesitas tu último dado.",
+          "next": "Ver con uno",
+          "bidder": 2,
+          "bid": {
+            "count": 2,
+            "face": 3
+          }
+        },
+        {
+          "id": "ultimo",
+          "title": "Ahora puedes calzar",
+          "body": "Solo te queda un dado. Si fallas, sales de la partida.",
+          "next": "¡Calzo!",
+          "bidder": 2,
+          "bid": {
+            "count": 2,
+            "face": 3
+          },
+          "round": "last"
+        },
+        {
+          "id": "fallo",
+          "title": "Hay tres, no dos",
+          "body": "El as también cuenta. Pierdes tu último dado y abre Luna.",
+          "bidder": 2,
+          "bid": {
+            "count": 2,
+            "face": 3
+          },
+          "round": "last",
+          "calzo": 0
+        }
+      ]
     },
     {
-      "id": "ases",
-      "phase": 4,
+      "id": "comodines",
+      "title": "Cantar ases",
       "round": "aces",
-      "title": "Cambiar a ases",
-      "body": "Practiquemos con otra tirada. Si cantas ases, **solo cuentan los unos**. No puedes abrir con ellos.",
-      "detail": "En esta mesa, para cambiar a ases, divide la cantidad por dos, descarta los decimales y suma uno.",
-      "question": "Después de seis cincos, ¿cuál es el mínimo de ases?",
-      "hint": "La mitad de seis es tres. Falta sumar uno.",
-      "success": "Seis dividido por dos da tres. Al sumar uno, el mínimo es cuatro ases. Con cinco cincos serían tres ases.",
-      "next": "Volver a otra pinta"
+      "steps": [
+        {
+          "id": "ases",
+          "title": "De cincos a ases",
+          "body": "Para cambiar a ases, supera la mitad de seis.",
+          "next": "Cantar cuatro ases",
+          "bidder": 2,
+          "bid": {
+            "count": 6,
+            "face": 5
+          }
+        },
+        {
+          "id": "volver",
+          "title": "Cuatro ases",
+          "body": "Ahora solo cuentan los unos. Para volver a otra pinta, duplica y suma uno.",
+          "next": "Turno de Luna",
+          "bidder": 0,
+          "bid": {
+            "count": 4,
+            "face": 1
+          }
+        },
+        {
+          "id": "nueve",
+          "title": "Nueve treses",
+          "body": "4 × 2 + 1 = 9. Los ases vuelven a ser comodines.",
+          "bidder": 1,
+          "bid": {
+            "count": 9,
+            "face": 3
+          }
+        }
+      ]
     },
     {
-      "id": "volver",
-      "phase": 4,
-      "round": "aces",
-      "title": "Volver de ases",
-      "body": "Ahora es al revés. Para pasar de ases a otra pinta, **duplica la cantidad y suma uno**.",
-      "question": "Si cantaste cuatro ases, ¿cuántos treses necesita Luna como mínimo para subir?",
-      "hint": "Cuatro más cuatro son ocho. Añade un dado más.",
-      "success": "El mínimo es nueve treses. Para comprobar ese canto vuelven a contar tanto los treses como los ases.",
-      "next": "Empezar el reto"
-    },
-    {
-      "id": "exacto",
-      "phase": 5,
+      "id": "exactitud",
+      "title": "Cuando el canto se cumple",
       "round": "exact",
-      "title": "¿Quién pierde un dado?",
-      "body": "Varias rondas después, Luna canta **tres cincos** y Bruno dice «¡Dudo!». Todos levantan sus cachos.",
-      "question": "Mira la mesa. ¿A quién le toca quitar un dado?",
-      "hint": "Cuenta los cincos y los ases. Si se alcanza el mínimo, pierde quien dudó.",
-      "next": "Jugar el duelo final"
+      "steps": [
+        {
+          "id": "exacto",
+          "title": "Luna canta tres",
+          "body": "Bruno duda. Si hay tres o más, pierde un dado.",
+          "next": "Revelar",
+          "bidder": 1,
+          "bid": {
+            "count": 3,
+            "face": 5
+          }
+        },
+        {
+          "id": "cumplido",
+          "title": "El canto se cumple",
+          "body": "Hay justo tres. Bruno pierde su último dado y sale de la partida.",
+          "bidder": 1,
+          "bid": {
+            "count": 3,
+            "face": 5
+          },
+          "doubt": 2
+        }
+      ]
     },
     {
-      "id": "duelo",
-      "phase": 5,
+      "id": "final",
+      "title": "Duelo final",
       "round": "duel",
-      "title": "Tu última jugada",
-      "body": "Les queda un dado a cada uno. Luna canta **dos cincos**.",
-      "question": "¿Qué jugada te asegura ganar y por qué?",
-      "hint": "Aunque Luna tenga un cinco o un as, ¿cuántos cincos puede haber como máximo?",
-      "next": "Volver a los juegos"
+      "steps": [
+        {
+          "id": "duelo",
+          "title": "Un dado por persona",
+          "body": "Luna canta dos cincos. Tu dos no cuenta.",
+          "next": "¡Dudo!",
+          "bidder": 1,
+          "bid": {
+            "count": 2,
+            "face": 5
+          }
+        },
+        {
+          "id": "fin",
+          "title": "¡Ganaste!",
+          "body": "Solo cuenta el as de Luna. Ella pierde su dado y tú conservas el último.",
+          "bidder": 1,
+          "bid": {
+            "count": 2,
+            "face": 5
+          },
+          "doubt": 0
+        }
+      ]
     }
   ]
 }

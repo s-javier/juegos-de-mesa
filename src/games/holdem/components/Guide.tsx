@@ -42,8 +42,8 @@ export function Hands() {
       </ol>
       <p>El as puede ir arriba (10 a A) o abajo (A a 5) en una escalera. Nunca va en medio.</p>
       <p>
-        En la misma categoría, compara primero el valor del grupo principal y luego las demás cartas de
-        mayor a menor. El palo no desempata. Si las cinco valen lo mismo, se reparte el bote.
+        En la misma categoría, compara primero el valor del grupo principal y luego las demás cartas de mayor
+        a menor. El palo no desempata. Si las cinco valen lo mismo, se reparte el bote.
       </p>
     </>
   )
@@ -55,8 +55,8 @@ export function Rules() {
       <p>Texas Hold’em sin límite para cuatro personas. Jugaremos con fichas sin dinero.</p>
       <h3>Preparen la mesa</h3>
       <p>
-        Usen una baraja inglesa de 52 cartas sin comodines y un objeto para señalar al repartidor (D).
-        Pueden usar botones o porotos como fichas.
+        Usen una baraja inglesa de 52 cartas sin comodines y un objeto para señalar al repartidor (D). Pueden
+        usar botones o porotos como fichas.
       </p>
       <p>
         Para esta partida proponemos 100 puntos por persona. Por ejemplo, 10 fichas de 1, 8 de 5 y 5 de 10.
@@ -85,22 +85,22 @@ export function Rules() {
       </p>
       <p>
         Para <b>subir</b>, aumenta al menos lo que aumentó la última apuesta o subida completa. Por ejemplo,
-        si alguien sube de 2 a 6, la siguiente subida mínima es a 10. Puedes <b>retirarte</b> y perder lo
-        que ya pusiste.
+        si alguien sube de 2 a 6, la siguiente subida mínima es a 10. Puedes <b>retirarte</b> y perder lo que
+        ya pusiste.
       </p>
       <p>
         La ronda cierra cuando todos los que siguen han tenido turno y han igualado la apuesta o han pasado,
         salvo quienes se quedaron sin fichas.
       </p>
       <p>
-        Si juegas todas tus fichas (<b>all-in</b>), sigues en la mano. Solo disputas la parte cubierta por
-        tus fichas. Si otros siguen apostando entre sí, separen el excedente en otro bote. Devuelvan
-        cualquier cantidad sin igualar.
+        Si juegas todas tus fichas (<b>all-in</b>), sigues en la mano. Solo disputas la parte cubierta por tus
+        fichas. Si otros siguen apostando entre sí, separen el excedente en otro bote. Devuelvan cualquier
+        cantidad sin igualar.
       </p>
-      <h3>¿Quién se lleva el bote?</h3>
+      <h3>Reparto del bote</h3>
       <p>
-        Si los demás se retiran, ganas sin mostrar tus cartas. Si queda más de uno tras el river, comparen
-        las mejores cinco cartas de cada persona. Pueden usar dos, una o ninguna de sus cartas privadas. Si
+        Si los demás se retiran, ganas sin mostrar tus cartas. Si queda más de uno tras el river, comparen las
+        mejores cinco cartas de cada persona. Pueden usar dos, una o ninguna de sus cartas privadas. Si
         empatan, dividan el bote entre los ganadores.
       </p>
       <p>

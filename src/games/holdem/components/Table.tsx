@@ -1,14 +1,14 @@
-import { useSyncExternalStore } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { best, players, visible, type Table as State } from '../rules/holdem'
 import { Card, Chip, Stack } from './Pieces'
 import { TurnMarkers, dealerPosition } from './TurnMarkers'
 import { AllInPots } from './AllIn'
-import { playerAnswer, type Step } from '../lessons/replay'
+import type { Step } from '../lessons/replay'
 import luna from '../../../components/avatars/luna.svg'
 import max from '../assets/max.svg'
 import bruno from '../../../components/avatars/bruno.svg'
 
-const narrow = matchMedia('(max-width: 620px)')
+const narrow = matchMedia('(max-width: 539px), (max-width: 620px) and (orientation: portrait)')
 function subscribe(callback: () => void) {
   narrow.addEventListener('change', callback)
   return () => narrow.removeEventListener('change', callback)
@@ -93,6 +93,7 @@ function Name({
   y,
   compact,
   highlight,
+  order,
 }: {
   i: number
   table: State
@@ -100,14 +101,16 @@ function Name({
   y: number
   compact: boolean
   highlight: boolean
+  order?: number
 }) {
   const folded = table.folded[i]
   const width = i === 0 ? 118 : 138
+  const orderX = [69, -59, -69, 59][i]
   return (
     <g
       transform={`translate(${x} ${y}) scale(${compact ? 0.86 : 1})`}
       role="img"
-      aria-label={`${players[i]}, ${table.balances[i]} fichas${folded ? ', se retiró' : ''}`}
+      aria-label={`${players[i]}, ${table.balances[i]} fichas${order ? ', turno ' + order : ''}${folded ? ', se retiró' : ''}`}
     >
       {i !== 0 && <image href={['', luna, max, bruno][i]} width="110" height="110" x="-55" y="-108" />}
       {highlight && (
@@ -142,6 +145,14 @@ function Name({
           {table.balances[i]}
         </text>
       </g>
+      {order && (
+        <g key={order} transform={`translate(${orderX} ${i === 0 ? 0 : -20})`}>
+          <circle r="16" fill={order === 1 ? '#ffcf3d' : '#d4fbea'} stroke="#24221f" strokeWidth="3" />
+          <text y="7" textAnchor="middle" fontSize="20" fontWeight="1000">
+            {order}
+          </text>
+        </g>
+      )}
       {folded && (
         <text
           y="43"
@@ -163,64 +174,84 @@ export function Table({
   table,
   item,
   turns,
-  solved,
-  choose,
+  action,
 }: {
   table: State
-  item?: Step
-  turns?: { pick: boolean; highlight?: number }
-  solved: boolean
-  choose: (index: number) => void
+  item: Step
+  turns?: boolean
+  action?: () => void
 }) {
   const small = useSyncExternalStore(subscribe, () => narrow.matches)
-  const step = item?.id
+  const step = item.id
   const mid = small ? 268 : 400
   const height = small ? 246 : 288
   const dx = small ? 203 : 326
   const row = small ? 15 : 10
   const win = table.won[0]
+  const [choice, select] = useState<{ id: string; seat: number }>()
+  const eligible = item.potIndex === undefined ? undefined : table.pots?.[item.potIndex].eligible
+  const compare = table.shown && win === undefined
+  const selected = compare ? (choice?.id === step ? choice.seat : (item.seat ?? 0)) : win
+  const highlight = selected ?? item.seat ?? table.pending[0]
+  const paired = ['pareja', 'pasar', 'apostar', 'igualada'].includes(step)
+    ? table.board.filter((c) => table.pockets[0].some((p) => p[0] === c[0]))
+    : []
   const marks =
-    win !== undefined && table.shown
-      ? best([...table.board, ...table.pockets[win]]).cards
-      : solved && step === 'pareja'
-        ? ['As', 'Ah']
-        : []
-  function pocket(i: number, x: number, y: number, w: number, angle = 0) {
-    const cards = visible(table, i)
-    const gap = i === 0 ? 0.396 : table.shown ? 0.438 : 0.31
-    return (
-      <g transform={`translate(${x} ${y}) rotate(${angle})`}>
-        {cards.map((c, k) => (
-          <Card
-            key={k}
-            c={c}
-            x={w * (k ? gap : -gap)}
-            y={k ? 2 : 0}
-            angle={k ? 9 : -9}
-            w={w}
-            lit={marks.includes(c)}
-          />
-        ))}
-      </g>
-    )
-  }
-  function pickPlayer(i: number) {
-    if (solved) return
-    const answer = item ? playerAnswer(item, i) : turns?.pick ? i : -1
-    if (answer < 0) return
+    selected !== undefined && table.shown
+      ? best([...table.board, ...table.pockets[selected]]).cards
+      : [...paired, ...table.pockets[0].filter((c) => paired.some((p) => p[0] === c[0]))]
+  const allIn = !!table.pots || ['duelo', 'devolver', 'trio', 'separar'].includes(step)
+  function pickPlayer(seat: number) {
+    if (!compare || table.folded[seat] || (eligible && !eligible.includes(seat))) return
+    const pick = () => select({ id: step, seat })
     return {
       role: 'button',
       tabIndex: 0,
-      'aria-label': `${i === 0 ? (turns ? 'Elegirme' : 'Elegir mi mano') : 'Elegir a ' + players[i]}, ${table.balances[i]} fichas`,
+      'aria-label': 'Ver las cinco cartas de ' + (seat === 0 ? 'tu mano' : players[seat]),
+      'aria-pressed': selected === seat,
       className: 'pick-player',
-      onClick: () => choose(answer),
-      onKeyDown: (event: React.KeyboardEvent) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault()
-          choose(answer)
+      onClick: (e: React.MouseEvent) => {
+        e.stopPropagation()
+        pick()
+      },
+      onKeyDown: (e: React.KeyboardEvent) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          pick()
         }
       },
     }
+  }
+  function pocket(i: number, x: number, y: number, w: number, angle = 0) {
+    if (step === 'bienvenida') return null
+    const cards = visible(table, i)
+    const pick = pickPlayer(i)
+    const gap = i === 0 ? 0.396 : table.shown ? 0.438 : 0.31
+    return (
+      <g
+        transform={`translate(${x} ${y}) rotate(${angle})`}
+        onClick={pick?.onClick}
+        cursor={pick ? 'pointer' : undefined}
+      >
+        <g
+          key={cards.join()}
+          className={step === 'ciegas' ? 'from-deck' : table.shown ? 'deal' : undefined}
+          style={{ '--from-x': -x + 'px', '--from-y': (small ? 116 : 127) - y + 'px' } as React.CSSProperties}
+        >
+          {cards.map((c, k) => (
+            <Card
+              key={k}
+              c={c}
+              x={w * (k ? gap : -gap)}
+              y={k ? 2 : 0}
+              angle={k ? 9 : -9}
+              w={w}
+              lit={marks.includes(c)}
+            />
+          ))}
+        </g>
+      </g>
+    )
   }
   const pot = table.won.length
     ? table.won.length > 1
@@ -231,7 +262,8 @@ export function Table({
     : `Bote: ${table.pot}`
   return (
     <svg
-      className="table-art"
+      className={'table-art' + (action && !compare ? ' actionable' : '')}
+      onClick={compare ? undefined : action}
       viewBox={small ? '0 0 536 490' : '0 0 800 578'}
       aria-label="Mesa de Texas Hold’em"
       role="group"
@@ -246,11 +278,9 @@ export function Table({
             <use href="#glint" transform="translate(318 190) scale(.85)" />
           </>
         )}
-        {(turns || step === 'ciegas' || step === 'igualar') && (
-          <TurnMarkers table={table} small={small} />
-        )}
+        {!allIn && !table.shown && <TurnMarkers table={table} small={small} />}
         {pocket(2, 0, small ? -103 : -123, turns && table.shown ? (small ? 48 : 54) : small ? 37 : 43)}
-        {item?.case ? (
+        {allIn ? (
           [1, 3].map((i) => {
             const direction = i === 1 ? -1 : 1
             const x = small ? 124 : 226
@@ -271,23 +301,10 @@ export function Table({
           </>
         )}
         <g
-          transform={
-            turns
-              ? undefined
-              : small
-                ? 'translate(-141 83)'
-                : item?.case
-                  ? 'translate(-245 75)'
-                  : 'translate(-259 -74)'
-          }
           role="img"
           aria-label={table.dealer === 0 ? 'Tienes el botón D' : 'Botón D junto a ' + players[table.dealer]}
-          onClick={step === 'ciegas' && !solved ? () => choose(0) : undefined}
-          className={turns ? 'moving-dealer' : undefined}
-          style={{
-            transform: turns ? dealerPosition(table, small) : undefined,
-            cursor: step === 'ciegas' && !solved ? 'pointer' : undefined,
-          }}
+          className="moving-dealer"
+          style={{ transform: dealerPosition(table, small) }}
         >
           <circle r="18" cy="3" fill="#2c231e" />
           <circle r="18" fill="#fffdf5" stroke="#251f1b" strokeWidth="3" />
@@ -296,10 +313,18 @@ export function Table({
             D
           </text>
         </g>
-        {item?.case ? (
-          <AllInPots table={table} small={small} active={item.potIndex} />
+        {allIn ? (
+          <g onClick={compare ? action : undefined} cursor={compare ? 'pointer' : undefined}>
+            <AllInPots table={table} small={small} active={item.potIndex} />
+          </g>
         ) : (
-          <g transform={`translate(0 ${small ? -43 : -58})`} role="status" aria-label={pot}>
+          <g
+            transform={`translate(0 ${small ? -43 : -58})`}
+            role="status"
+            aria-label={pot}
+            cursor={compare ? 'pointer' : undefined}
+            onClick={compare ? action : undefined}
+          >
             <rect
               width={table.won.length ? 166 : 138}
               height="37"
@@ -308,10 +333,12 @@ export function Table({
               rx="19"
               fill="#095c44"
             />
-            <Stack x={table.won.length ? -60 : -48} y={7} count={3} color="#ffca39" scale={0.63} />
-            <text x="14" y="7" textAnchor="middle" fill="#fffceb" fontWeight="900" fontSize="21">
-              {pot}
-            </text>
+            <g key={pot} className="deal">
+              <Stack x={table.won.length ? -60 : -48} y={7} count={3} color="#ffca39" scale={0.63} />
+              <text x="14" y="7" textAnchor="middle" fill="#fffceb" fontWeight="900" fontSize="21">
+                {pot}
+              </text>
+            </g>
           </g>
         )}
         <g
@@ -343,6 +370,23 @@ export function Table({
             )
           })}
         </g>
+        {step === 'bienvenida' && (
+          <g
+            transform={small ? 'translate(0 116)' : 'translate(0 127)'}
+            role="img"
+            aria-label="Baraja para repartir"
+          >
+            <Card c="" angle={-16} x={-20} w={small ? 64 : 77} />
+            <Card c="" w={small ? 64 : 77} />
+            <Card c="" angle={16} x={20} w={small ? 64 : 77} />
+            <path
+              d="M-72 -22l-14 -6m15 26h-19m21 19l-16 6M72 -22l14 -6M71 -2h19M69 17l16 6"
+              stroke="#ffda4d"
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+          </g>
+        )}
         {pocket(0, 0, small ? 134 : 145, small ? 82 : 101)}
         {players.map(
           (_, i) =>
@@ -356,39 +400,28 @@ export function Table({
                   i={i}
                   table={table}
                   compact={small}
-                  highlight={turns?.highlight === i}
+                  order={turns && table.pending.includes(i) ? table.pending.indexOf(i) + 1 : undefined}
+                  highlight={highlight === i || table.won.includes(i)}
                   x={i === 1 ? -dx : i === 3 ? dx : 0}
                   y={i === 2 ? (small ? -155 : -179) : i === 0 ? (small ? 211 : 237) : small ? 31 : 19}
                 />
               </g>
             ),
         )}
-        {step === 'bienvenida' && (
-          <g
-            transform={small ? 'translate(87 177) scale(.80)' : 'translate(107 216)'}
-            fill="#28221c"
-            aria-hidden="true"
-          >
-            <path
-              d="M74 17Q26 29 0 0M4 18L0 0L19 -2"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3.3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <text
-              x="86"
-              y="25"
-              fontFamily="Kalam"
-              fontSize="25"
-              fontWeight="700"
-              transform="rotate(-6 86 25)"
+        {table.won.map((seat) => {
+          const x = seat === 1 ? -dx : seat === 3 ? dx : 0
+          const y = seat === 0 ? (small ? 197 : 218) : seat === 2 ? -140 : 0
+          return (
+            <g
+              key={step + seat}
+              aria-hidden="true"
+              className="prize"
+              style={{ '--dest-x': x + 'px', '--dest-y': y + 'px' } as React.CSSProperties}
             >
-              Tus cartas
-            </text>
-          </g>
-        )}
+              <Stack x={0} y={0} color="#ffca39" />
+            </g>
+          )
+        })}
       </g>
     </svg>
   )

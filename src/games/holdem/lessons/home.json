@@ -2,9 +2,8 @@
   "game": "holdem",
   "edition": "sin-limite",
   "id": "en-casa",
-  "version": 1,
+  "version": 2,
   "objective": "Repartir, tomar decisiones de apuesta, comparar las mejores cinco cartas y repartir los botes tras un all-in.",
-  "phases": ["La mesa", "Preflop", "Flop", "Turn", "River", "Final", "All-in"],
   "pockets": [
     ["As", "Kh"],
     ["6h", "8h"],
@@ -12,259 +11,6 @@
     ["Ad", "Qc"]
   ],
   "board": ["Ah", "7d", "2c", "Ks", "7s"],
-  "challenges": [
-    {
-      "pockets": [
-        ["2h", "3d"],
-        ["6h", "8h"],
-        ["9s", "9d"],
-        ["4s", "5c"]
-      ],
-      "board": ["Ts", "Jd", "Qc", "Kh", "As"],
-      "explain": "Puedes usar dos, una o ninguna de tus cartas. Tú y Bruno usan solo la mesa, que ya forma la **escalera más alta** (10‑J‑Q‑K‑A).\nEl as puede ir al final o al inicio (A‑2‑3‑4‑5), nunca en medio. Por eso **Q‑K‑A‑2‑3 no es una escalera**.\nEmpatan y se reparten las 24 fichas. **Cada uno recibe 12**."
-    },
-    {
-      "pockets": [
-        ["7s", "Ac"],
-        ["2h", "6c"],
-        ["9h", "Jd"],
-        ["7c", "Qh"]
-      ],
-      "board": ["7d", "Ks", "8c", "4d", "3h"],
-      "explain": "Ambos tienen pareja de sietes. Tu as supera al rey, la carta más alta que acompaña a la pareja de Bruno."
-    },
-    {
-      "pockets": [
-        ["Js", "9d"],
-        ["Qs", "5h"],
-        ["2s", "2c"],
-        ["8h", "7h"]
-      ],
-      "board": ["Jh", "9h", "4h", "3d", "Kc"],
-      "explain": "Bruno junta cinco corazones. Su color supera tu doble pareja de jotas y nueves."
-    }
-  ],
-  "steps": [
-    {
-      "id": "bienvenida",
-      "phase": 0,
-      "title": "Tu primera mano",
-      "body": "Juega **Texas Hold’em** con tres amigos. Cada uno empieza con **100 fichas**.",
-      "detail": "El bote reúne las apuestas. Lo ganas con la **mejor mano de 5 cartas** o si todos los demás se retiran.",
-      "tip": "En casa, usa una baraja de 52 cartas sin comodines y botones como fichas.",
-      "next": "Empezar a jugar"
-    },
-    {
-      "id": "ciegas",
-      "phase": 0,
-      "title": "¿Quién reparte?",
-      "body": "La **D** marca a quien reparte. A su izquierda, Max pone 1 ficha y Bruno pone 2. Son las **ciegas**. Estas apuestas obligatorias forman el bote inicial.",
-      "question": "¿Quién reparte? Toca su nombre en la mesa o elige abajo.",
-      "choices": ["Luna", "Max", "Bruno"],
-      "answer": 0,
-      "hint": "Desde Luna, sigue el sentido del reloj. Primero viene Max y después Bruno.",
-      "success": "Luna reparte una carta boca abajo a cada persona, empezando por Max. Da dos vueltas. Solo tú puedes mirar tu as y tu rey.",
-      "next": "Ver la primera apuesta"
-    },
-    {
-      "id": "igualar",
-      "phase": 1,
-      "title": "Tu primera apuesta",
-      "body": "Max puso **1 ficha** y Bruno puso **2**. Hablas primero porque estás a la izquierda de Bruno, la ciega grande. Aún no has puesto fichas.",
-      "question": "¿Cómo sigues jugando por el mínimo?",
-      "choices": ["Pasar", "Igualar 2", "Subir a 4", "Retirarme"],
-      "actions": ["check", "call", "raise", "fold"],
-      "answer": 1,
-      "hint": "Igualar es completar lo que falta. Subir costaría más y retirarte te dejaría fuera.",
-      "success": "Pones 2. Luna se retira, Max añade 1 y Bruno pasa porque ya puso 2. Hay 6 fichas en el bote.",
-      "next": "Repartir el flop"
-    },
-    {
-      "id": "pareja",
-      "phase": 2,
-      "title": "Las tres primeras",
-      "body": "El **flop** son tres cartas que todos pueden usar. Combínalas con tu as y tu rey.",
-      "question": "¿Qué mano tienes ahora?",
-      "choices": ["Carta alta", "Pareja", "Trío"],
-      "hint": "Busca valores iguales, aunque sean de distinto palo. Mira tu as y las cartas de la mesa.",
-      "success": "¡Pareja de ases! Tienes un as en la mano y otro en la mesa. El rey, el 7 y el 2 completan tus cinco cartas.",
-      "next": "Continuar"
-    },
-    {
-      "id": "pasar",
-      "phase": 2,
-      "title": "Pasar sin pagar",
-      "body": "Desde el flop empieza quien siga en juego a la izquierda de la D. Max y Bruno **pasan**. Nadie ha apostado en esta ronda.",
-      "question": "¿Cómo ves otra carta sin gastar fichas?",
-      "choices": ["Igualar", "Apostar 2", "Pasar"],
-      "actions": ["call", "bet", "check"],
-      "answer": 2,
-      "hint": "Si no hay nada pendiente, puedes pasar y conservar tus cartas.",
-      "success": "Pasas y conservas tus 98 fichas. Como los tres pasaron, termina la ronda con 6 fichas en el bote.",
-      "next": "Repartir el turn"
-    },
-    {
-      "id": "apostar",
-      "phase": 3,
-      "title": "Llega el turn",
-      "body": "La cuarta carta es un rey. ¡Ahora tienes **dos parejas**! Max y Bruno pasan. Puedes pasar o abrir las apuestas.",
-      "question": "Practica abrir la ronda con 4 fichas.",
-      "choices": ["Pasar", "Apostar 4", "Subir a 4"],
-      "actions": ["check", "bet", "raise"],
-      "answer": 1,
-      "hint": "La primera apuesta abre el juego. Solo puedes subir si ya hay una apuesta.",
-      "success": "Pones 4. Max se retira y Bruno iguala tus 4. Ahora quedan dos jugadores y hay 14 fichas en el bote.",
-      "next": "Repartir el river"
-    },
-    {
-      "id": "river",
-      "phase": 4,
-      "title": "La última carta",
-      "body": "El **river** es la quinta carta común. Bruno apuesta 6. El bote sube a 20. Si te retiras, él se lo lleva.",
-      "question": "¿Cómo ves sus cartas sin subir la apuesta?",
-      "choices": ["Retirarme", "Pasar", "Igualar 6"],
-      "actions": ["fold", "check", "call"],
-      "answer": 2,
-      "hint": "Pasar solo sirve si no debes nada. Completa las 6 fichas para llegar al final.",
-      "success": "Añades 6. Han igualado la apuesta y ya no quedan cartas por repartir. El bote suma 26 fichas.",
-      "next": "Mostrar las cartas"
-    },
-    {
-      "id": "mostrar",
-      "phase": 5,
-      "title": "¿Quién gana?",
-      "body": "Compara las **mejores 5 cartas** de cada uno. Puedes usar las dos tuyas, una o ninguna. Ambos tienen doble pareja.",
-      "question": "¿Quién se lleva las 26 fichas?",
-      "choices": ["Yo", "Bruno", "Empate"],
-      "hint": "Ambos tienen ases. Compara la segunda pareja de cada uno.",
-      "success": "¡Ganaste! Tus ases y reyes superan los ases y sietes de Bruno. Terminas con 114 fichas. En casa, pasa la D a Max para la siguiente mano.",
-      "next": "Probar otra situación"
-    },
-    {
-      "id": "reto",
-      "phase": 5,
-      "title": "Reto final",
-      "body": "Otra mano, nuevas cartas. Solo siguen en juego Bruno y tú.",
-      "question": "¿Qué pasa con el bote de 24 fichas?",
-      "choices": ["Me lo llevo", "Gana Bruno", "Se reparte"],
-      "hint": "Busca las cinco mejores cartas de cada uno. Recuerda que pueden usar las cinco de la mesa.",
-      "next": "Volver a jugar"
-    },
-    {
-      "id": "duelo",
-      "case": 1,
-      "title": "Te quedan 8 fichas",
-      "body": "En el river quedan Bruno y tú. Hay **30** en el bote y Bruno apuesta **20** de sus 100 fichas.",
-      "question": "¿Cómo sigues jugando con solo 8?",
-      "choices": ["Retirarme", "Pasar", "All-in con 8"],
-      "actions": ["fold", "check", "call"],
-      "answer": 2,
-      "hint": "Hacer all-in es apostar todas las fichas que te quedan. Puedes hacerlo aunque no alcances las 20.",
-      "success": "Hiciste **all-in** al apostar tus últimas 8 fichas. Sigues en la mano, aunque no cubras las 20 de Bruno.",
-      "next": "Comparar apuestas",
-      "phase": 6
-    },
-    {
-      "id": "devolver",
-      "case": 1,
-      "title": "Sobran 12 fichas",
-      "body": "Tú pusiste **8** y Bruno puso **20**. Nadie más sigue en la mano.",
-      "question": "¿Qué haces con las 12 fichas que nadie igualó?",
-      "choices": ["Al bote", "A otro bote", "Devolver a Bruno"],
-      "answer": 2,
-      "wrong": [
-        "Solo se suman las fichas que alguien igualó. Compara tus 8 con las 20 de Bruno.",
-        "Para crear otro bote hace falta que alguien más iguale esas 12 fichas.",
-        ""
-      ],
-      "hint": "Bruno fue el único que puso esas 12 y nadie puede disputárselas.",
-      "success": "Bruno recupera **12 fichas**. Su saldo pasa de 80 a 92. Los dos aportaron 8 al bote de 30.",
-      "next": "Mostrar las cartas",
-      "phase": 6
-    },
-    {
-      "id": "premio-duelo",
-      "case": 1,
-      "potIndex": 0,
-      "title": "Un solo bote",
-      "body": "Tu saldo está en cero, pero sigues en la mano. Compara tus cinco mejores cartas con las de Bruno.",
-      "question": "¿Quién se lleva las 46 fichas?",
-      "choices": ["Yo", "Bruno"],
-      "wrong": ["", "Bruno tiene dos reyes. Busca cinco valores seguidos con tu 9 y tu 10."],
-      "hint": "Une tus cartas al 6, 7 y 8 de la mesa. ¿Qué vale más, una escalera o una pareja?",
-      "success": "Tu **escalera del 6 al 10** supera la pareja de reyes de Bruno. Recibes las **46 fichas**. Bruno conserva las 12 que le devolviste.",
-      "next": "Probar con Luna",
-      "phase": 6
-    },
-    {
-      "id": "trio",
-      "case": 2,
-      "title": "Ahora juega Luna",
-      "body": "Esta vez **Luna sigue en juego** con 80 fichas. Cada uno puso 10 de las 30 del bote. Bruno apuesta 20 de sus 100.",
-      "question": "Te quedan 8. ¿Cómo llegas al final?",
-      "choices": ["All-in con 8", "Retirarme", "Pasar"],
-      "actions": ["call", "fold", "check"],
-      "answer": 0,
-      "hint": "Puedes poner todas tus fichas y seguir en la mano. Después le toca a Luna.",
-      "success": "Pones **8** y Luna iguala las **20** de Bruno. Ahora sí hay dos personas que aportaron 12 más que tú.",
-      "next": "Separar las fichas",
-      "phase": 6
-    },
-    {
-      "id": "separar",
-      "case": 2,
-      "title": "Dos aportes extra",
-      "body": "Al bote inicial de 30 se suman **8 por persona**. Quedan 12 de Bruno y 12 de Luna.",
-      "question": "¿Dónde pones esas 24 fichas?",
-      "choices": ["Con las demás", "Las devuelvo", "En un bote secundario"],
-      "answer": 2,
-      "wrong": [
-        "Si mezclas todas las fichas, podrías ganar una parte que no cubriste. Separa los aportes extra.",
-        "Esta vez Luna sí igualó las 20 de Bruno. Ambos se disputan las 12 extra de cada uno.",
-        ""
-      ],
-      "hint": "En casa, haz dos montones. Uno para los tres y otro solo para quienes pusieron las 12 extra.",
-      "success": "El **principal** lo disputan los tres. El **secundario** solo lo disputan Luna y Bruno. Déjalos separados al mostrar las cartas.",
-      "next": "Mostrar las cartas",
-      "phase": 6
-    },
-    {
-      "id": "secundario",
-      "case": 2,
-      "potIndex": 1,
-      "title": "Bote secundario",
-      "body": "Primero reparte las **24 fichas extra**. Mira las cartas de quienes aportaron a este bote.",
-      "question": "¿A quién le das las 24 fichas?",
-      "choices": ["Yo", "Luna", "Bruno"],
-      "wrong": [
-        "Aunque tengas una escalera, tus 8 solo cubren el bote principal. Compara a Luna con Bruno.",
-        "",
-        "Bruno tiene una pareja de reyes. Cuenta los sietes de Luna, incluido el de la mesa."
-      ],
-      "hint": "Solo Luna y Bruno pusieron 12 extra cada uno. Un trío supera a una pareja.",
-      "success": "El **trío de sietes** de Luna supera la pareja de reyes de Bruno. Luna recibe **24 fichas**. Tú solo participas en el principal.",
-      "next": "Repartir el principal",
-      "phase": 6
-    },
-    {
-      "id": "principal",
-      "case": 2,
-      "potIndex": 0,
-      "title": "Bote principal",
-      "body": "Quedan **54 fichas**. Los tres aportaron a este bote, así que vuelven a contar las tres manos.",
-      "question": "¿Quién gana el bote principal?",
-      "choices": ["Yo", "Luna", "Bruno"],
-      "wrong": [
-        "",
-        "Luna tiene un trío. Mira qué puedes formar con tu 9 y tu 10.",
-        "Bruno tiene una pareja de reyes. Compárala con el trío de Luna y tus cinco cartas seguidas."
-      ],
-      "hint": "Busca una escalera con el 6, el 7 y el 8 de la mesa. Tu saldo en cero no te deja fuera del bote principal.",
-      "success": "Tu **escalera del 6 al 10** gana el principal. Recibes **54 fichas** y Luna conserva las **24** del secundario. En casa, reparte cada bote por separado.",
-      "next": "Repetir casos",
-      "phase": 6
-    }
-  ],
   "allIn": {
     "pockets": [
       ["9h", "Ts"],
@@ -276,5 +22,276 @@
     "pot": 30,
     "balances": [8, 80, 100, 100],
     "bet": 20
-  }
+  },
+  "flows": [
+    {
+      "id": "mano",
+      "title": "Primera mano",
+      "steps": [
+        {
+          "id": "bienvenida",
+          "title": "Las ciegas",
+          "body": "La D marca a quien reparte. Max pone 1 y Bruno pone 2.",
+          "next": "Repartir",
+          "seat": 1
+        },
+        {
+          "id": "ciegas",
+          "title": "Tus dos cartas",
+          "body": "Solo tú ves tu as y tu rey. Te toca cubrir la ciega grande.",
+          "next": "Igualar 2",
+          "seat": 0
+        },
+        {
+          "id": "igualar",
+          "title": "Tres en juego",
+          "body": "Luna se retira, Max completa y Bruno pasa. Cada uno de los tres puso 2.",
+          "next": "Repartir flop",
+          "moves": ["call", "fold", "call", "check"]
+        },
+        {
+          "id": "pareja",
+          "title": "Flop · Pareja de ases",
+          "body": "Tres cartas comunes. Tu as forma pareja con el de la mesa.",
+          "next": "Ver turnos",
+          "moves": ["deal"]
+        },
+        {
+          "id": "pasar",
+          "title": "Pasar sin pagar",
+          "body": "Max y Bruno pasan. Sin apuestas pendientes, puedes pasar gratis.",
+          "next": "Pasar",
+          "moves": ["check", "check"],
+          "seat": 0
+        },
+        {
+          "id": "apostar",
+          "title": "Turn · Doble pareja",
+          "body": "El rey te da otra pareja. Max y Bruno pasan otra vez.",
+          "next": "Apostar 4",
+          "moves": ["check", "deal", "check", "check"],
+          "seat": 0
+        },
+        {
+          "id": "igualada",
+          "title": "Quedan dos",
+          "body": "Max se retira. Bruno iguala tus 4 fichas.",
+          "next": "Repartir river",
+          "moves": [
+            {
+              "bet": 4
+            },
+            "fold",
+            "call"
+          ]
+        },
+        {
+          "id": "river",
+          "title": "River · Última carta",
+          "body": "Bruno apuesta 6. Iguala para ver sus cartas.",
+          "next": "Igualar 6",
+          "moves": [
+            "deal",
+            {
+              "bet": 6
+            }
+          ],
+          "seat": 0
+        },
+        {
+          "id": "cubierta",
+          "title": "Se cierran las apuestas",
+          "body": "Los dos pusieron 6. El bote suma 26 fichas.",
+          "next": "Mostrar cartas",
+          "moves": ["call"]
+        },
+        {
+          "id": "mostrar",
+          "title": "Las mejores cinco",
+          "body": "Toca tus cartas o las de Bruno para comparar manos.",
+          "next": "Repartir bote",
+          "show": true
+        },
+        {
+          "id": "premio",
+          "title": "Ganas 26 fichas",
+          "body": "Tus ases y reyes superan los ases y sietes de Bruno.",
+          "collect": true
+        }
+      ]
+    },
+    {
+      "id": "empate",
+      "title": "Empate",
+      "pockets": [
+        ["2h", "3d"],
+        ["6h", "8h"],
+        ["9s", "9d"],
+        ["4s", "5c"]
+      ],
+      "board": ["Ts", "Jd", "Qc", "Kh", "As"],
+      "steps": [
+        {
+          "id": "empate",
+          "title": "Escalera en la mesa",
+          "body": "Los dos usan las cinco cartas comunes.",
+          "next": "Repartir bote",
+          "seat": 0
+        },
+        {
+          "id": "empate-premio",
+          "title": "Empate",
+          "body": "La misma escalera del 10 al as. Cada uno recibe 12.",
+          "collect": true
+        }
+      ]
+    },
+    {
+      "id": "desempate",
+      "title": "Carta de desempate",
+      "pockets": [
+        ["7s", "Ac"],
+        ["2h", "6c"],
+        ["9h", "Jd"],
+        ["7c", "Qh"]
+      ],
+      "board": ["7d", "Ks", "8c", "4d", "3h"],
+      "steps": [
+        {
+          "id": "desempate",
+          "title": "Pareja de sietes",
+          "body": "Ambos tienen pareja. Compara las cartas que la acompañan.",
+          "next": "Repartir bote",
+          "seat": 0
+        },
+        {
+          "id": "desempate-premio",
+          "title": "Carta de desempate",
+          "body": "Tu as supera al rey de Bruno. Ganas las 24 fichas.",
+          "collect": true
+        }
+      ]
+    },
+    {
+      "id": "color",
+      "title": "Color y doble pareja",
+      "pockets": [
+        ["Js", "9d"],
+        ["Qs", "5h"],
+        ["2s", "2c"],
+        ["8h", "7h"]
+      ],
+      "board": ["Jh", "9h", "4h", "3d", "Kc"],
+      "steps": [
+        {
+          "id": "color",
+          "title": "Cinco corazones",
+          "body": "Bruno combina sus dos corazones con los tres de la mesa.",
+          "next": "Repartir bote",
+          "seat": 3
+        },
+        {
+          "id": "color-premio",
+          "title": "Color y doble pareja",
+          "body": "El color de Bruno supera tus dos parejas. Se lleva las 24 fichas.",
+          "collect": true
+        }
+      ]
+    },
+    {
+      "id": "devolucion",
+      "title": "All-in entre dos",
+      "case": 1,
+      "steps": [
+        {
+          "id": "duelo",
+          "title": "Tus últimas 8 fichas",
+          "body": "Bruno apuesta 20. Con tus 8 puedes seguir en la mano.",
+          "next": "All-in con 8",
+          "seat": 0
+        },
+        {
+          "id": "devolver",
+          "title": "Quedan 12 sin igualar",
+          "body": "Solo cubres 8 de las 20 fichas de Bruno.",
+          "next": "Devolver 12",
+          "moves": ["call"]
+        },
+        {
+          "id": "devuelto",
+          "title": "Un solo bote",
+          "body": "Bruno recupera 12. Al bote de 30 se suman 8 de cada uno.",
+          "next": "Mostrar cartas",
+          "split": true
+        },
+        {
+          "id": "premio-duelo",
+          "title": "Escalera contra pareja",
+          "body": "Tu 9 y tu 10 completan la escalera del 6 al 10.",
+          "next": "Repartir 46",
+          "show": true,
+          "potIndex": 0
+        },
+        {
+          "id": "ganar-duelo",
+          "title": "Ganas 46 fichas",
+          "body": "Tu escalera supera la pareja de reyes de Bruno.",
+          "potIndex": 0,
+          "collect": true
+        }
+      ]
+    },
+    {
+      "id": "botes",
+      "title": "Bote secundario",
+      "case": 2,
+      "steps": [
+        {
+          "id": "trio",
+          "title": "All-in entre tres",
+          "body": "Bruno apuesta 20. Te quedan 8 y Luna sigue en juego.",
+          "next": "All-in con 8",
+          "seat": 0
+        },
+        {
+          "id": "separar",
+          "title": "Luna iguala las 20",
+          "body": "Luna y Bruno ponen 12 más que tú cada uno.",
+          "next": "Separar botes",
+          "moves": ["call", "call"]
+        },
+        {
+          "id": "separados",
+          "title": "Dos botes",
+          "body": "Los tres disputan 54. Solo Luna y Bruno disputan las 24 extra.",
+          "next": "Mostrar cartas",
+          "split": true
+        },
+        {
+          "id": "secundario",
+          "title": "Bote secundario",
+          "body": "Luna tiene tres sietes. Bruno tiene dos reyes.",
+          "next": "Repartir 24",
+          "show": true,
+          "potIndex": 1,
+          "seat": 1
+        },
+        {
+          "id": "principal",
+          "title": "Bote principal",
+          "body": "Luna gana las 24 extra. Ahora tu escalera también compite.",
+          "next": "Repartir 54",
+          "potIndex": 1,
+          "collect": true
+        },
+        {
+          "id": "ganar-principal",
+          "title": "Ganas el principal",
+          "body": "Tu escalera gana 54. Luna conserva las 24 del secundario.",
+          "potIndex": 0,
+          "collect": true
+        }
+      ]
+    }
+  ]
 }

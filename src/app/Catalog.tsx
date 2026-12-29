@@ -96,8 +96,8 @@ export function Catalog({ games }: { games: Entry[] }) {
             </p>
             <h3>Prueba una jugada</h3>
             <p>
-              Juega con dados o cartas de ejemplo. Si te equivocas, verás por qué y podrás volver a
-              intentarlo. Abre las reglas o pide una pista cuando quieras.
+              Toca la mesa o usa las flechas ← y → para avanzar y retroceder. Abre el menú de recorridos para
+              ver otros casos.
             </p>
             <h3>Continúa a tu ritmo</h3>
             <p>

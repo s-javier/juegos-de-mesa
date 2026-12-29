@@ -31,7 +31,7 @@ export function Rules() {
         subir, mantén la cantidad y aumenta la pinta, o aumenta la cantidad y elige cualquier pinta del 2 al
         6. Por ejemplo, de tres cuatros puedes ir a tres cincos o a cuatro doses.
       </p>
-      <h3>¿Y los ases?</h3>
+      <h3>Los ases</h3>
       <p>
         Para pasar a ases, toma la mitad de la cantidad, quita los decimales y suma uno. De seis cuatros pasas
         a cuatro ases como mínimo. Ahí solo cuentan los unos. Puedes aumentar los ases o volver a otra pinta
@@ -42,7 +42,7 @@ export function Rules() {
         Revelen todos los dados. Si hay <b>menos</b> de lo cantado, pierde un dado quien cantó. Si hay{' '}
         <b>igual o más</b>, pierde un dado quien dudó.
       </p>
-      <h3>¿Cuándo puedo decir «¡Calzo!»?</h3>
+      <h3>Cuándo calzar</h3>
       <p>
         En tu turno, si crees que el último canto es <b>exacto</b>, puedes calzar. Debe quedar al menos la
         mitad de los dados iniciales. Aquí empezamos con 15, así que hacen falta 8 o más. Con 7 o menos, solo

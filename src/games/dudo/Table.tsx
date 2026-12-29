@@ -1,10 +1,11 @@
-import { Check, Dices } from 'lucide-react'
+import { useState } from 'react'
+import { Check, Dices, Hand, LockKeyhole, LockKeyholeOpen } from 'lucide-react'
 import cup from './assets/cacho.svg'
 import felt from './assets/table.svg'
 import luna from '../../components/avatars/luna.svg'
 import bruno from '../../components/avatars/bruno.svg'
 import { players, type scene } from './lessons/tutorial'
-import { matches } from './rules/dudo'
+import { countMatches, matches } from './rules/dudo'
 
 const pips = ['', '5', '19', '159', '1379', '13579', '134679']
 export function Die({ face }: { face: number }) {
@@ -17,24 +18,72 @@ export function Die({ face }: { face: number }) {
   )
 }
 
-type Props = {
-  table: ReturnType<typeof scene>
-  solved: boolean
-  selected: number[]
-  pick: (index: number) => void
-  roll: () => void
-  rolled: boolean
+function Count({ dice, advance }: { dice: number[]; advance: () => void }) {
+  const [face, select] = useState(4)
+  return (
+    <>
+      <div className="d-hand d-rolled">
+        {dice.map((value, i) => (
+          <button
+            key={i}
+            onClick={() => select(value)}
+            aria-pressed={matches(value, face)}
+            aria-label={'Contar ' + (value === 1 ? 'ases' : 'pinta ' + value)}
+          >
+            <Die face={value} />
+          </button>
+        ))}
+      </div>
+      <button className="d-total" title="Contar cuatros" onClick={advance}>
+        <output>
+          {countMatches(dice, face)} × <Die face={face} />
+        </output>
+      </button>
+    </>
+  )
 }
 
-export function Table({ table, solved, selected, pick, roll, rolled }: Props) {
-  const { item, sizes, visible, bid, result, bidder } = table
-  const selecting = item.id === 'contar' && !solved
+export function Table({ table, advance }: { table: ReturnType<typeof scene>; advance: () => void }) {
+  const { item, sizes, visible, bid, result, bidder, availability } = table
+  const counting = item.id === 'contar'
+  const announcement = (
+    <>
+      {bid && bidder !== undefined ? (
+        <>
+          <span>{bidder === 0 ? 'Tu canto' : players[bidder] + ' canta'}</span>
+          <b>{bid.count} ×</b>
+          <Die face={bid.face} />
+          {result && (
+            <span className="d-comparison">
+              → {result.total} {result.total === 1 ? 'dado' : 'dados'}
+            </span>
+          )}
+          {availability &&
+            (availability.allowed ? (
+              <LockKeyholeOpen aria-label="Puedes calzar" />
+            ) : (
+              <LockKeyhole aria-label="Calzo bloqueado" />
+            ))}
+        </>
+      ) : item.id === 'cuatros' ? (
+        <>
+          <Die face={4} /> + <Die face={4} /> + <Die face={1} /> = <b>3 ×</b>
+          <Die face={4} />
+        </>
+      ) : (
+        <>
+          <Dices />
+          {sizes.reduce((a, b) => a + b)} dados en juego
+        </>
+      )}
+    </>
+  )
   return (
     <section className="d-table" aria-label="Mesa de Dudo">
       <img className="d-felt" src={felt} alt="" />
       {visible.map((hand, seat) => {
         if (!sizes[seat]) return null
-        const changed = solved && result && result.remaining[seat] !== sizes[seat]
+        const changed = result && result.remaining[seat] !== sizes[seat]
         return (
           <div key={seat} className={'d-seat seat-' + seat + (sizes[2] === 0 && seat ? ' alone' : '')}>
             <div className="d-name">
@@ -45,27 +94,13 @@ export function Table({ table, solved, selected, pick, roll, rolled }: Props) {
                 <span className="sr-only"> dados</span>
               </span>
             </div>
-            {hand ? (
-              <div
-                className={rolled && seat === 0 ? 'd-hand d-rolled' : 'd-hand'}
-                key={item.round + hand.length}
-              >
+            {hand && seat === 0 && counting ? (
+              <Count dice={hand} advance={advance} />
+            ) : hand ? (
+              <div className="d-hand" key={hand.join()}>
                 {hand.map((face, i) => {
-                  if (selecting)
-                    return (
-                      <button
-                        key={i}
-                        aria-describedby={i === 0 ? 'd-question' : undefined}
-                        aria-label={'Dado ' + (i + 1) + ', pinta ' + face}
-                        aria-pressed={selected.includes(i)}
-                        onClick={() => pick(i)}
-                      >
-                        <Die face={face} />
-                      </button>
-                    )
                   const marked =
-                    (result && solved && bid && matches(face, bid.face)) ||
-                    (item.id === 'contar' && solved && matches(face, 4))
+                    (bid && matches(face, bid.face)) || (item.id === 'cuatros' && matches(face, 4))
                   return (
                     <span key={i} className={marked ? 'd-mark' : ''}>
                       <Die face={face} />
@@ -75,7 +110,7 @@ export function Table({ table, solved, selected, pick, roll, rolled }: Props) {
                 })}
               </div>
             ) : seat === 0 ? (
-              <button className="d-roll" aria-label="Agitar mi cacho y mirar los dados" onClick={roll}>
+              <button className="d-roll" aria-label="Agitar mi cacho y mirar los dados" onClick={advance}>
                 <svg viewBox="0 0 200 120" aria-hidden="true">
                   <path
                     d="M31 40L18 31M38 27L31 14M28 55L10 54M169 40L182 31M162 27L169 14M172 55L190 54"
@@ -93,24 +128,18 @@ export function Table({ table, solved, selected, pick, roll, rolled }: Props) {
           </div>
         )
       })}
-      <div className="d-announcement" aria-live="polite">
-        {bid ? (
-          <>
-            <span>
-              {item.id === 'cantar' && !solved
-                ? 'Tu propuesta'
-                : bidder === 0
-                  ? 'Tu canto'
-                  : players[bidder] + ' canta'}
+      {!counting &&
+        (item.next && item.id !== 'mesa' ? (
+          <button className="d-announcement d-touch" title={item.next} onClick={advance}>
+            <span key={item.id} className={'d-bid from-' + bidder}>
+              {announcement}
             </span>
-            <b>{bid.count} ×</b> <Die face={bid.face} />
-          </>
+            <span className="sr-only">{item.next}</span>
+            <Hand aria-hidden="true" />
+          </button>
         ) : (
-          <>
-            <Dices /> {sizes.reduce((a, b) => a + b)} dados en juego
-          </>
-        )}
-      </div>
+          <div className="d-announcement">{announcement}</div>
+        ))}
     </section>
   )
 }
