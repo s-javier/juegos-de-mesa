@@ -73,6 +73,29 @@ test('un as cuenta una sola vez, incluso en un canto a ases', () => {
   assert.equal(countMatches([3, 5, 6], 2), 0)
 })
 
+test('el turno pasa a quien responde al canto y al abrir se omiten los asientos eliminados', () => {
+  assert.deepEqual(
+    lesson.flows[0].steps.map(({ id }) => at(id).turn.label),
+    [
+      'Todos a la vez', 'Tu turno', 'Tu turno', 'Turno de Luna', 'Turno de Bruno',
+      'Tu turno', 'Turno de Luna', 'Turno de Bruno', 'Tu turno', 'Próxima ronda · Bruno',
+    ],
+  )
+  for (const step of steps) {
+    const { turn, sizes, result } = scene(step)
+    if (step.id === 'mesa' || result?.winner != null) assert.equal(turn.seat, undefined)
+    else {
+      assert.ok((result?.remaining ?? sizes)[turn.seat!] > 0, step.id)
+      if (result) assert.equal(turn.seat, result.next, step.id)
+      else assert.notEqual(turn.seat, step.bidder, step.id)
+    }
+  }
+  assert.equal(at('exacto').turn.seat, 2)
+  assert.equal(at('duelo').turn.seat, 0)
+  assert.equal(at('fallo').turn.seat, 1)
+  assert.equal(at('fin').turn.label, 'Fin de la partida')
+})
+
 test('apertura, subidas, cambio de pinta y cantidad', () => {
   assert.ok(canBid(null, first))
   assert.ok(!canBid(null, aces))

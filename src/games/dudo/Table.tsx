@@ -7,6 +7,7 @@ import bruno from '../../components/avatars/bruno.svg'
 import { players, type scene } from './lessons/tutorial'
 import { countMatches, matches } from './rules/dudo'
 
+export const avatars = ['', luna, bruno]
 const pips = ['', '5', '19', '159', '1379', '13579', '134679']
 export function Die({ face }: { face: number }) {
   return (
@@ -50,7 +51,7 @@ export function Table({ table, advance }: { table: ReturnType<typeof scene>; adv
     <>
       {bid && bidder !== undefined ? (
         <>
-          <span>{bidder === 0 ? 'Tu canto' : players[bidder] + ' canta'}</span>
+          <span>{bidder === 0 ? 'Tu canto' : 'Canto de ' + players[bidder]}</span>
           <b>{bid.count} ×</b>
           <Die face={bid.face} />
           {result && (
@@ -86,8 +87,8 @@ export function Table({ table, advance }: { table: ReturnType<typeof scene>; adv
         const changed = result && result.remaining[seat] !== sizes[seat]
         return (
           <div key={seat} className={'d-seat seat-' + seat + (sizes[2] === 0 && seat ? ' alone' : '')}>
-            <div className="d-name">
-              {seat > 0 && <img src={seat === 1 ? luna : bruno} alt="" />}
+            <div className="d-name" data-active={table.turn.seat === seat}>
+              {seat > 0 && <img src={avatars[seat]} alt="" />}
               {players[seat]}
               <span className={changed ? (result.loser === seat ? 'd-loss' : 'd-gain') : ''}>
                 {changed ? sizes[seat] + ' → ' + result.remaining[seat] : sizes[seat]}

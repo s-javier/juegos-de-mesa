@@ -52,8 +52,8 @@
         {
           "id": "cantar",
           "title": "Tu primer canto",
-          "body": "Dices que hay al menos tres cuatros entre todos.",
-          "next": "Turno de Luna",
+          "body": "Dijiste que hay al menos tres cuatros entre todos.",
+          "next": "Ver respuesta",
           "bidder": 0,
           "bid": {
             "count": 3,
@@ -62,9 +62,9 @@
         },
         {
           "id": "pinta",
-          "title": "Luna sube la pinta",
-          "body": "Mantiene la cantidad y cambia cuatros por cincos.",
-          "next": "Turno de Bruno",
+          "title": "Luna subió la pinta",
+          "body": "Mantuvo la cantidad y cambió cuatros por cincos.",
+          "next": "Ver respuesta",
           "bidder": 1,
           "bid": {
             "count": 3,
@@ -73,7 +73,7 @@
         },
         {
           "id": "subir",
-          "title": "Bruno sube la cantidad",
+          "title": "Bruno subió la cantidad",
           "body": "Al subir de tres a cuatro, puede bajar la pinta.",
           "next": "Subir a cinco",
           "bidder": 2,
@@ -86,7 +86,7 @@
           "id": "cinco",
           "title": "Cinco cuatros",
           "body": "Necesitas dos más entre los dados ocultos.",
-          "next": "Turno de Luna",
+          "next": "Ver respuesta",
           "bidder": 0,
           "bid": {
             "count": 5,
@@ -95,9 +95,9 @@
         },
         {
           "id": "seis",
-          "title": "Luna sube a seis",
+          "title": "Luna subió a seis",
           "body": "Cada canto debe superar al anterior.",
-          "next": "Turno de Bruno",
+          "next": "Ver respuesta",
           "bidder": 1,
           "bid": {
             "count": 6,
@@ -106,7 +106,7 @@
         },
         {
           "id": "dudar",
-          "title": "Bruno canta siete",
+          "title": "Bruno cantó siete",
           "body": "Si crees que hay menos, duda y levanta los cachos.",
           "next": "¡Dudo!",
           "bidder": 2,
@@ -136,7 +136,7 @@
         {
           "id": "arriesgar",
           "title": "El mismo canto de Bruno",
-          "body": "Bruno canta siete cuatros. Esta vez subes sin saber si hay ocho.",
+          "body": "Bruno cantó siete cuatros. Esta vez subes sin saber si hay ocho.",
           "next": "Subir a ocho",
           "bidder": 2,
           "bid": {
@@ -259,7 +259,7 @@
           "id": "volver",
           "title": "Cuatro ases",
           "body": "Ahora solo cuentan los unos. Para volver a otra pinta, duplica y suma uno.",
-          "next": "Turno de Luna",
+          "next": "Ver respuesta",
           "bidder": 0,
           "bid": {
             "count": 4,
@@ -285,7 +285,7 @@
       "steps": [
         {
           "id": "exacto",
-          "title": "Luna canta tres",
+          "title": "Luna cantó tres",
           "body": "Bruno duda. Si hay tres o más, pierde un dado.",
           "next": "Revelar",
           "bidder": 1,
@@ -315,7 +315,7 @@
         {
           "id": "duelo",
           "title": "Un dado por persona",
-          "body": "Luna canta dos cincos. Tu dos no cuenta.",
+          "body": "Luna cantó dos cincos. Tu dos no cuenta.",
           "next": "¡Dudo!",
           "bidder": 1,
           "bid": {

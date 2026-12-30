@@ -48,14 +48,19 @@ export function challenge(hands: number[][], bid: Bid, bidder: number, challenge
   return settle(hands, total, total < bid.count ? bidder : challenger, -1)
 }
 
+export function nextPlayer(sizes: number[], bidder: number) {
+  for (let offset = 1; offset < sizes.length; offset++) {
+    const seat = (bidder + offset) % sizes.length
+    if (sizes[seat]) return seat
+  }
+  throw Error('No queda nadie para responder al canto')
+}
+
 export function calzo(hands: number[][], bid: Bid, bidder: number, caller: number, initialDice: number) {
   const sizes = hands.map((hand) => hand.length)
   if (!sizes[bidder] || bidder === caller || !calzoAvailability(initialDice, sizes, caller).allowed)
     return null
-  // Solo puede responder la siguiente persona que aún conserve dados.
-  for (let i = (bidder + 1) % hands.length; i !== caller; i = (i + 1) % hands.length) {
-    if (sizes[i]) return null
-  }
+  if (nextPlayer(sizes, bidder) !== caller) return null
   const total = countMatches(hands.flat(), bid.face)
   return settle(hands, total, caller, total === bid.count ? 1 : -1)
 }

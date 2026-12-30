@@ -14,7 +14,7 @@
         },
         {
           "id": "opcion",
-          "title": "El turno de Bruno",
+          "title": "La ciega grande decide",
           "body": "Todos han puesto 2. La ciega grande aún puede pasar o subir.",
           "next": "Bruno pasa"
         },
@@ -56,7 +56,7 @@
       "steps": [
         {
           "id": "mover",
-          "title": "Fin de la mano",
+          "title": "Cambio de repartidor",
           "body": "La D avanza un asiento en sentido horario.",
           "next": "Pasar la D"
         },
@@ -135,7 +135,7 @@
         },
         {
           "id": "minimo",
-          "title": "Luna sube a 10",
+          "title": "Luna subió a 10",
           "body": "La última subida completa fija el incremento mínimo.",
           "next": "Max sube a 18",
           "after": "minima"
@@ -148,8 +148,8 @@
         },
         {
           "id": "resubida",
-          "title": "Bruno sube a 26",
-          "body": "Ya había puesto 2 de ciega. Añade 24.",
+          "title": "Bruno subió a 26",
+          "body": "Ya había puesto 2 de ciega. Añadió 24.",
           "after": "resubir"
         }
       ]

@@ -518,6 +518,7 @@ body:has(dialog[open]) {
   }
 }
 .console {
+  position: relative;
   display: grid;
   grid-template-columns: auto 1fr minmax(205px, 24%);
   align-items: center;
@@ -526,8 +527,34 @@ body:has(dialog[open]) {
   border-radius: 24px;
   box-shadow: 4px 5px var(--ink);
   background: #fffef9;
-  padding: 18px 24px;
+  padding: 24px 24px 14px;
   min-height: 132px;
+}
+.turn-label {
+  position: absolute;
+  top: 0;
+  translate: 0 -55%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  max-width: 94%;
+  min-height: 30px;
+  padding: 3px 13px;
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  background: #d4fbea;
+  font-size: 15px;
+  font-weight: 950;
+  line-height: 1.1;
+}
+.turn-label[data-player="true"] {
+  background: var(--gold);
+  padding-left: 9px;
+}
+.turn-label img {
+  width: 26px;
+  margin: -4px 0 -4px -5px;
 }
 .stage[data-timed="true"] * {
   animation-play-state: paused !important;
@@ -593,7 +620,7 @@ body:has(dialog[open]) {
   }
   .console {
     gap: 16px;
-    padding: 15px 18px;
+    padding: 22px 18px 12px;
   }
   .console .primary {
     font-size: 16px;
@@ -602,6 +629,14 @@ body:has(dialog[open]) {
   }
   .track {
     gap: 12px;
+  }
+}
+@media (max-width: 680px), (orientation: landscape) and (max-height: 560px) {
+  .turn-label {
+    left: 50%;
+    translate: -50% -55%;
+    font-size: 14px;
+    min-height: 28px;
   }
 }
 @media (max-width: 840px) {
@@ -668,7 +703,7 @@ body:has(dialog[open]) {
   .console {
     grid-template-columns: auto 1fr;
     gap: 12px 14px;
-    padding: 16px;
+    padding: 22px 16px 14px;
     border-radius: 20px;
     min-height: 190px;
   }
@@ -736,7 +771,8 @@ body:has(dialog[open]) {
   .console {
     grid-template-columns: auto 1fr;
     gap: 10px;
-    padding: 12px;
+    padding: 21px 12px 12px;
+    margin-top: 16px;
     min-height: 0;
   }
   .caption {
@@ -819,7 +855,7 @@ body:has(dialog[open]) {
     height: 26px;
   }
   .console {
-    padding: 10px 12px;
+    padding: 19px 12px 9px;
     gap: 8px 12px;
     min-height: 150px;
   }
@@ -848,7 +884,7 @@ body:has(dialog[open]) {
     width: min(100%, max(250px, (100svh - 114px) * 1.38));
   }
   .console {
-    padding: 9px;
+    padding: 19px 9px 9px;
     gap: 8px;
   }
   .console .primary {

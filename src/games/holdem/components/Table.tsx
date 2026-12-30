@@ -10,6 +10,8 @@ import luna from '../../../components/avatars/luna.svg'
 import max from '../assets/max.svg'
 import bruno from '../../../components/avatars/bruno.svg'
 
+export const avatars = ['', luna, max, bruno]
+
 const narrow = matchMedia('(max-width: 539px), (max-width: 620px) and (orientation: portrait)')
 function subscribe(callback: () => void) {
   narrow.addEventListener('change', callback)
@@ -94,6 +96,7 @@ function Name({
   x,
   y,
   compact,
+  active,
   highlight,
   order,
 }: {
@@ -102,6 +105,7 @@ function Name({
   x: number
   y: number
   compact: boolean
+  active: boolean
   highlight: boolean
   order?: number
 }) {
@@ -114,7 +118,7 @@ function Name({
       role="img"
       aria-label={`${players[i]}, ${table.balances[i]} fichas${order ? ', turno ' + order : ''}${folded ? ', se retiró' : ''}`}
     >
-      {i !== 0 && <image href={['', luna, max, bruno][i]} width="110" height="110" x="-55" y="-108" />}
+      {i !== 0 && <image href={avatars[i]} width="110" height="110" x="-55" y="-108" />}
       {highlight && (
         <rect
           x={-width / 2 - 5}
@@ -134,7 +138,7 @@ function Name({
         width={width}
         height="36"
         rx="18"
-        fill={i === 0 ? '#ffd343' : '#fffbed'}
+        fill={active ? 'var(--gold)' : '#fffbed'}
         stroke="#241f18"
         strokeWidth="3.2"
       />
@@ -176,12 +180,14 @@ export function Table({
   table,
   item,
   cue,
+  activeSeat,
   turns,
   action,
 }: {
   table: State
   item: Step
   cue?: PokerCue
+  activeSeat?: number
   turns?: boolean
   action?: () => void
 }) {
@@ -199,7 +205,6 @@ export function Table({
   const eligible = item.potIndex === undefined ? undefined : table.pots?.[item.potIndex].eligible
   const compare = table.shown && win === undefined
   const selected = compare ? (choice?.id === step ? choice.seat : (item.seat ?? 0)) : win
-  const highlight = cue && !cue.result ? cue.actor : (selected ?? item.seat ?? table.pending[0])
   const revealedBoard = cue?.community ? table.board.slice(0, -1) : table.board
   const paired = ['pareja', 'pasar', 'apostar', 'igualada'].includes(step)
     ? revealedBoard.filter((c) => table.pockets[0].some((p) => p[0] === c[0]))
@@ -450,7 +455,8 @@ export function Table({
                       ? table.pending.indexOf(i) + 1
                       : undefined
                   }
-                  highlight={highlight === i || table.won.includes(i)}
+                  active={activeSeat === i}
+                  highlight={selected === i || table.won.includes(i)}
                   x={i === 1 ? -dx : i === 3 ? dx : 0}
                   y={i === 2 ? (small ? -155 : -179) : i === 0 ? (small ? 211 : 237) : small ? 31 : 19}
                 />

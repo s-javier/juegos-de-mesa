@@ -1,7 +1,8 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, Check, ChevronDown, ListVideo, Pause, Play, RotateCcw } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, ChevronDown, ListVideo, Pause, Play, RotateCcw, UserRound } from 'lucide-react'
 import { useSequence } from '../playback/useSequence'
 import type { Cue } from '../playback/timeline'
+import type { Turn } from '../playback/turn'
 import { Timeline } from './Timeline'
 import { Modal } from './Modal'
 import { resume, storageKey, type Flow, type Frame, type Lesson } from '../playback/progress'
@@ -15,7 +16,8 @@ type Props<T extends Frame, C extends Cue> = {
   legacy: () => string | undefined
   guides: { title: string; icon: ReactNode; content: ReactNode }[]
   sequence?: (from: T | undefined, to: T) => C[]
-  children: (step: T, advance: () => void, cue?: C) => ReactNode
+  avatars: string[]
+  children: (step: T, advance: () => void, cue?: C) => { board: ReactNode; turn: Turn }
 }
 
 export function Walkthrough<T extends Frame, C extends Cue = Cue>({
@@ -27,6 +29,7 @@ export function Walkthrough<T extends Frame, C extends Cue = Cue>({
   legacy,
   guides,
   sequence,
+  avatars,
   children,
 }: Props<T, C>) {
   const [saved] = useState(() => resume(lesson, flows, location.hash, legacy))
@@ -40,6 +43,7 @@ export function Walkthrough<T extends Frame, C extends Cue = Cue>({
   const playback = useSequence<C>(() => sequence?.(flow.steps[index - 1], step) ?? [], !!modal, index === 0)
   const cue = playback.current
   const pauseLabel = playback.paused ? 'Reanudar' : 'Pausar'
+  const { board, turn } = children(step, advance, cue)
 
   function go(target: T, group = flow, play = false) {
     const previous = group.steps[group.steps.indexOf(target) - 1]
@@ -153,7 +157,7 @@ export function Walkthrough<T extends Frame, C extends Cue = Cue>({
           </b>
         </div>
         <div className="stage" key={flow.id} ref={playback.stage} data-timed={!!cue}>
-          {children(step, advance, cue)}
+          {board}
         </div>
         <section className="console" aria-label="Controles del recorrido">
           <button
@@ -169,6 +173,14 @@ export function Walkthrough<T extends Frame, C extends Cue = Cue>({
           <div className="caption" aria-live="polite" aria-atomic="true">
             <span className="sr-only">
               {flow.title}, paso {index + 1} de {flow.steps.length}.{' '}
+            </span>
+            <span className="turn-label" data-player={turn.seat !== undefined}>
+              {turn.seat === 0 ? (
+                <UserRound size={17} strokeWidth={3} aria-hidden="true" />
+              ) : turn.seat !== undefined ? (
+                <img src={avatars[turn.seat]} alt="" />
+              ) : null}
+              {turn.label}
             </span>
             <h2>{cue?.title ?? step.title}</h2>
             <p>{cue?.body ?? step.body}</p>

@@ -2,6 +2,7 @@ import { players, positions, previousPot, type Table } from '../rules/holdem.ts'
 import { applyMoves, replay, type Move, type Step } from './replay.ts'
 import { flows, turnMoves, turnTable, type TurnStep } from './turns.ts'
 import { beforeCollection } from './bets.ts'
+import { playerTurn, type Turn } from '../../../playback/turn.ts'
 
 export type PokerStep = Step & TurnStep
 export type PokerCue = {
@@ -22,6 +23,21 @@ const exerciseMoves = new Map(Object.entries(turnMoves))
 const turns = new Set(flows.flatMap((flow) => flow.steps.map((step) => step.id)))
 export const isTurn = (step: PokerStep) => turns.has(step.id)
 export const tableFor = (step: PokerStep) => (isTurn(step) ? turnTable(step) : replay(step.id))
+
+export function turnFor(step: PokerStep, table: Table, cue?: PokerCue): Turn {
+  if (step.id === 'bienvenida' || cue?.dealing) {
+    const seat = table.dealer
+    return { seat, label: seat === 0 ? 'Repartes tú' : 'Reparte ' + players[seat] }
+  }
+  // Durante una acción la mesa ya contiene sus efectos y el siguiente turno pendiente.
+  if (cue && !cue.result) {
+    if (cue.actor !== undefined) return playerTurn(players, cue.actor)
+    return { label: cue.community ? 'Reparto de cartas' : 'Apuestas cerradas' }
+  }
+  if (table.pending.length) return playerTurn(players, table.pending[0])
+  if (table.won.length) return { label: table.pot ? 'Reparto de botes' : 'Fin de la mano' }
+  return { label: table.shown ? 'Comparación de manos' : 'Apuestas cerradas' }
+}
 
 function decision(before: Table, table: Table, move: Move): PokerCue {
   const actor = before.pending[0]
@@ -59,6 +75,13 @@ function decision(before: Table, table: Table, move: Move): PokerCue {
         (you ? 'Añades ' : 'Añade ') +
         (spent === 1 ? '1 ficha' : spent + ' fichas') +
         (before.paid[actor] ? ' para llegar a ' + table.paid[actor] + '.' : ' para cubrir la apuesta.'),
+    }
+  if (move === 'raise')
+    return {
+      ...action,
+      duration: 1250,
+      title: (you ? 'Subes a ' : name + ' sube a ') + table.paid[actor],
+      body: (you ? 'Pones ' : 'Pone ') + spent + ' fichas. La subida es de ' + table.minRaise + '.',
     }
   return {
     ...action,
@@ -104,6 +127,9 @@ export function sequence(from: PokerStep | undefined, to: PokerStep): PokerCue[]
   }
   if (!from) return target.paid.some(Boolean) || target.won.length ? [result()] : []
   const initial = tableFor(from)
+  // Estas subidas se reconstruyen directamente en el ejercicio, sin una lista de jugadas.
+  if (['subida', 'minimo', 'resubir', 'resubida'].includes(to.id))
+    return [decision(initial, target, 'raise')]
   if (to.id === 'ciegas')
     return [
       {

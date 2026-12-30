@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { lesson } from '../lessons/replay.ts'
 import { flows } from '../lessons/turns.ts'
-import { sequence, tableFor, type PokerStep } from '../lessons/sequence.ts'
+import { sequence, tableFor, turnFor, type PokerStep } from '../lessons/sequence.ts'
 import { previousPot } from '../rules/holdem.ts'
 
 const tutorials = [...lesson.flows, ...flows]
@@ -11,6 +11,36 @@ function playTo(id: string) {
   const i = steps.findIndex((s) => s.id === id)
   return sequence(steps[i - 1], steps[i])
 }
+
+test('el indicador sigue la acción en curso y al terminar señala a quien debe decidir', () => {
+  for (const flow of tutorials) {
+    for (const step of flow.steps) {
+      const table = tableFor(step)
+      const turn = turnFor(step, table)
+      assert.equal(turn.seat, step.id === 'bienvenida' ? table.dealer : table.pending[0], step.id)
+      assert.ok(turn.label && !turn.label.includes('undefined'), step.id)
+      for (const cue of playTo(step.id)) {
+        const current = turnFor(step, cue.table, cue)
+        if (cue.result) assert.deepEqual(current, turn, step.id)
+        else assert.equal(current.seat, cue.actor, step.id)
+      }
+    }
+  }
+})
+
+test('una subida muestra primero a quien pone las fichas y luego a quien responde', () => {
+  for (const [id, actor, next] of [
+    ['subida', 0, 1],
+    ['minimo', 1, 2],
+    ['resubir', 2, 3],
+    ['resubida', 3, 0],
+  ] as const) {
+    const [cue] = playTo(id)
+    assert.equal(cue.actor, actor, id)
+    assert.equal(cue.table.pending[0], next, id)
+    assert.ok(cue.table.paid[actor] > cue.before!.paid[actor], id)
+  }
+})
 
 test('cada decisión cambia solo el turno, las fichas y las cartas que le corresponden', () => {
   const calls = playTo('igualar')

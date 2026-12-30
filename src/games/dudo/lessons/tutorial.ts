@@ -1,11 +1,21 @@
 import lesson from './first.json' with { type: 'json' }
 import { storageKey, type Frame } from '../../../playback/progress.ts'
-import { calzo, calzoAvailability, challenge, type Bid } from '../rules/dudo.ts'
+import { playerTurn, type Turn } from '../../../playback/turn.ts'
+import { calzo, calzoAvailability, challenge, nextPlayer, type Bid } from '../rules/dudo.ts'
 
 export { lesson }
 export const players = ['Tú', 'Luna', 'Bruno']
 export const initialDice = lesson.rounds.opening.flat().length
 export type Step = Frame & { round?: string; bid?: Bid; bidder?: number; doubt?: number; calzo?: number }
+
+function turnFor(item: Step, sizes: number[], result?: ReturnType<typeof challenge>): Turn {
+  if (item.id === 'mesa') return { label: 'Todos a la vez' }
+  if (result) {
+    if (result.winner !== null) return { label: 'Fin de la partida' }
+    return { seat: result.next, label: 'Próxima ronda · ' + players[result.next] }
+  }
+  return playerTurn(players, item.bidder === undefined ? 0 : nextPlayer(sizes, item.bidder))
+}
 
 export function scene(item: Step) {
   const group = lesson.flows.find((flow) => flow.steps.some((s) => s.id === item.id))!
@@ -23,7 +33,7 @@ export function scene(item: Step) {
   const visible = hands.map((dice, i) => (result || (i === 0 && item.id !== 'mesa') ? dice : null))
   const availability =
     ['limites', 'calzo'].includes(group.id) && !result ? calzoAvailability(initialDice, sizes, 0) : undefined
-  return { item, visible, sizes, bid, bidder, result, availability }
+  return { item, visible, sizes, bid, bidder, result, availability, turn: turnFor(item, sizes, result) }
 }
 
 export function legacy() {

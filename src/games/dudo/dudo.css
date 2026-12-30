@@ -70,11 +70,13 @@
   font-size: max(12px, 2.3cqw);
 }
 .seat-0 .d-name {
-  background: var(--gold);
   padding-left: 2.3cqw;
   gap: 1.6cqw;
 }
-.seat-0 .d-name span:first-of-type {
+.d-name[data-active="true"] {
+  background: var(--gold);
+}
+.d-name[data-active="true"] span:first-of-type {
   background: #ffefb7;
 }
 .d-cup {
